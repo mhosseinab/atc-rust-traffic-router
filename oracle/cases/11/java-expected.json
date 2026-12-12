@@ -1,0 +1,212 @@
+{
+  "cases": [
+    {
+      "accepted": true,
+      "case": "import-correct",
+      "chain_serials": [
+        103,
+        101
+      ]
+    },
+    {
+      "accepted": true,
+      "case": "import-pkcs1",
+      "chain_serials": [
+        103,
+        101
+      ]
+    },
+    {
+      "accepted": false,
+      "case": "import-expired",
+      "chain_serials": []
+    },
+    {
+      "accepted": false,
+      "case": "import-mismatched-key",
+      "chain_serials": []
+    },
+    {
+      "accepted": true,
+      "case": "import-reversed-chain",
+      "chain_serials": [
+        101,
+        103
+      ]
+    },
+    {
+      "accepted": false,
+      "case": "config-missing-required-certificate"
+    },
+    {
+      "accepted": true,
+      "case": "config-matched-delivery-service-certificate"
+    },
+    {
+      "accepted": true,
+      "case": "config-malformed-matching-material"
+    },
+    {
+      "case": "exact-a",
+      "chain_serials": [
+        103,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "wildcard",
+      "chain_serials": [
+        105,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "no-sni",
+      "chain_serials": [
+        102,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "unknown-sni",
+      "chain_serials": [
+        102,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "wrong-name",
+      "error_type": "SSLHandshakeException",
+      "handshake": "rejected"
+    },
+    {
+      "case": "held-before-rotation",
+      "chain_serials": [
+        103,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "fresh-during-failed-poll",
+      "chain_serials": [
+        103,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "fresh-after-malformed-poll",
+      "chain_serials": [
+        103,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "held-after-rotation",
+      "chain_serials": [
+        103,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "paused-handshake-after-rotation",
+      "chain_serials": [
+        103,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "fresh-after-rotation",
+      "chain_serials": [
+        104,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "fresh-after-invalid-import-trust-only",
+      "chain_serials": [
+        102,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "fresh-after-invalid-import-verify-name",
+      "error_type": "SSLHandshakeException",
+      "handshake": "rejected"
+    },
+    {
+      "case": "fresh-after-recovery",
+      "chain_serials": [
+        104,
+        101
+      ],
+      "handshake": "accepted",
+      "http_status": "HTTP/1.1 200 ",
+      "tls": "TLSv1.3"
+    },
+    {
+      "case": "fresh-after-reversed-import-trust-only",
+      "error_type": "SSLHandshakeException",
+      "handshake": "rejected"
+    },
+    {
+      "case": "fresh-after-reversed-import-verify-name",
+      "error_type": "SSLHandshakeException",
+      "handshake": "rejected"
+    }
+  ],
+  "config": {
+    "after_identity": {
+      "configuration": "identity-ready",
+      "location": "http://edge-cache-001.http-only-test.thecdn.example.com:8090/stuff?fakeClientIpAddress=12.34.56.78",
+      "status": 302
+    },
+    "baseline_generation": 1465084800,
+    "before": {
+      "configuration": null,
+      "location": "http://edge-cache-001.http-only-test.thecdn.example.com:8090/stuff?fakeClientIpAddress=12.34.56.78",
+      "status": 302
+    },
+    "candidate_generation": 1465084801,
+    "observed_missing_identity": true,
+    "required_service": "secure-service",
+    "while_identity_missing": {
+      "configuration": null,
+      "location": "http://edge-cache-001.http-only-test.thecdn.example.com:8090/stuff?fakeClientIpAddress=12.34.56.78",
+      "status": 302
+    }
+  },
+  "java_runtime": "11.0.33.1+1"
+}

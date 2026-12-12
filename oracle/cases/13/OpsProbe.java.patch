@@ -1,0 +1,112 @@
+--- a/OpsProbe.java
++++ b/OpsProbe.java
+@@ -57,27 +57,15 @@
+             Object spring = context.getServletContext()
+                     .getAttribute("org.springframework.web.context.WebApplicationContext.ROOT");
+             Object manager = spring.getClass().getMethod("getBean", String.class).invoke(spring, "trafficRouterManager");
+-            Object router = invoke(manager, "getTrafficRouter");
+-            Object state = field(manager, "state");
+             ObjectMapper mapper = new ObjectMapper();
+-            require(state != null && mapper.readTree(state.toString())
+-                    .equals(mapper.readTree(run.resolve("CrStates").toFile())), "accepted state differs from fixture");
+             manager.getClass().getMethod("setApiPort", int.class).invoke(manager, management);
+             TreeSet<Integer> ports = new TreeSet<>();
+             for (Connector connector : service.findConnectors()) {
+                 ports.add(connector.getLocalPort());
+             }
+             require(ports.equals(new TreeSet<>(java.util.List.of(http, management))), "wrong bound connector ports " + ports);
+-            Object stats = invoke(invoke(router, "getCacheRegister"), "getStats");
+-            Object steering = field(router, "steeringRegistry");
+-            String entry = "client-steering-diversity-test";
+-            if (Boolean.parseBoolean(args[6])) {
+-                long deadline = System.nanoTime() + 15_000_000_000L;
+-                while (!(boolean) steering.getClass().getMethod("has", String.class).invoke(steering, entry)) {
+-                    require(System.nanoTime() < deadline, "steering registry never loaded " + entry);
+-                    Thread.sleep(50);
+-                }
+-            }
++            Object acceptedRouter = awaitReadyRouter(mapper, manager, run, Boolean.parseBoolean(args[6]));
++            Object stats = invoke(invoke(acceptedRouter, "getCacheRegister"), "getStats");
+             mapper.writeValue(run.resolve("trace.incomplete").toFile(), Map.of(
+                     "java_runtime", System.getProperty("java.runtime.version"), "http_port", http,
+                     "management_port", management, "manager_api_port", invoke(manager, "getApiPort"),
+@@ -85,6 +73,10 @@
+             Files.move(run.resolve("trace.incomplete"), run.resolve("trace.json"));
+             try (BufferedReader controls = new BufferedReader(new InputStreamReader(System.in))) {
+                 for (String stage; (stage = controls.readLine()) != null;) {
++                    if (stage.startsWith("{")) {
++                        awaitTrialState(mapper, manager, run, stage);
++                        continue;
++                    }
+                     var fixture = mapper.readTree(run.resolve(stage).toFile());
+                     long deadline = System.nanoTime() + 15_000_000_000L;
+                     for (;;) {
+@@ -103,4 +95,68 @@
+         }
+         System.exit(0);
+     }
++
++    private static Object awaitReadyRouter(ObjectMapper mapper, Object manager, Path run, boolean needsSteering)
++            throws Exception {
++        var expectedHealth = mapper.readTree(run.resolve("CrStates").toFile());
++        Map<?, ?> events = (Map<?, ?>) invoke(manager, "getTimeTracker");
++        String entry = "client-steering-diversity-test";
++        long deadline = System.nanoTime() + 15_000_000_000L;
++        while (System.nanoTime() < deadline) {
++            synchronized (manager) {
++                Object currentRouter = invoke(manager, "getTrafficRouter");
++                Object health = field(manager, "state");
++                boolean accepted = currentRouter != null && health != null
++                        && expectedHealth.equals(mapper.readTree(health.toString()));
++                if (accepted && !needsSteering) {
++                    return currentRouter;
++                }
++                // The watcher records this concurrent-map event after publishing the
++                // registry, whose own map is not volatile in the pinned Java source.
++                if (accepted && events.get("lastSteeringWatcherUpdate") != null) {
++                    Object registry = field(currentRouter, "steeringRegistry");
++                    if (registry != null && (boolean) registry.getClass().getMethod("has", String.class)
++                            .invoke(registry, entry)) {
++                        return currentRouter;
++                    }
++                }
++            }
++            Thread.sleep(50);
++        }
++        throw new IllegalStateException("Java manager readiness expired. Steering required: " + needsSteering
++                + ", steering update recorded: " + (events.get("lastSteeringWatcherUpdate") != null));
++    }
++
++    // Trial barriers observe the actual manager after publication. They never
++    // invoke the config or health handler themselves.
++    private static void awaitTrialState(ObjectMapper mapper, Object manager, Path run, String command)
++            throws Exception {
++        var request = mapper.readTree(command);
++        String id = request.path("id").asText();
++        require(id.matches("stage-[0-9]+"), "invalid trial barrier identifier");
++        long generation = request.path("config_generation").longValue();
++        var expectedState = request.has("health") ? request.get("health") : null;
++        long deadline = System.nanoTime() + 15_000_000_000L;
++        while (System.nanoTime() < deadline) {
++            long accepted;
++            boolean matches;
++            synchronized (manager) {
++                Object router = invoke(manager, "getTrafficRouter");
++                Object stats = invoke(invoke(router, "getCacheRegister"), "getStats");
++                Object health = field(manager, "state");
++                accepted = mapper.readTree(stats.toString()).get("date").longValue();
++                matches = (generation == 0 || accepted == generation) && (expectedState == null
++                        || health != null && expectedState.equals(mapper.readTree(health.toString())));
++            }
++            if (matches) {
++                Path pending = run.resolve(id + ".pending");
++                mapper.writeValue(pending.toFile(), Map.of("config_generation", accepted,
++                        "id", id, "health_matched", expectedState != null));
++                Files.move(pending, run.resolve(id + ".accepted"));
++                return;
++            }
++            Thread.sleep(25);
++        }
++        throw new IllegalStateException("expired accepted state barrier: " + id);
++    }
+ }

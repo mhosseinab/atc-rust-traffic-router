@@ -1,0 +1,614 @@
+{
+  "charset" : "UTF-8",
+  "decimal_digit_starts" : [ 48, 1632, 1776, 1984, 2406, 2534, 2662, 2790, 2918, 3046, 3174, 3302, 3430, 3558, 3664, 3792, 3872, 4160, 4240, 6112, 6160, 6470, 6608, 6784, 6800, 6992, 7088, 7232, 7248, 42528, 43216, 43264, 43472, 43504, 43600, 44016, 65296 ],
+  "hashes" : [ {
+    "hash_bits" : "47ea83b19b31e016",
+    "input" : null,
+    "label" : "null",
+    "md5_hex" : "d41d8cd98f00b204e9800998ecf8427e",
+    "utf8_hex" : ""
+  }, {
+    "hash_bits" : "47ea83b19b31e016",
+    "input" : "",
+    "label" : "(empty)",
+    "md5_hex" : "d41d8cd98f00b204e9800998ecf8427e",
+    "utf8_hex" : ""
+  }, {
+    "hash_bits" : "47a982eb7381e36d",
+    "input" : "a",
+    "label" : "a",
+    "md5_hex" : "0cc175b9c0f1b6a831c399e269772661",
+    "utf8_hex" : "61"
+  }, {
+    "hash_bits" : "47e2002a13079a4a",
+    "input" : "abc",
+    "label" : "abc",
+    "md5_hex" : "900150983cd24fb0d6963f7d28e17f72",
+    "utf8_hex" : "616263"
+  }, {
+    "hash_bits" : "47d74a3d65ece552",
+    "input" : "/stuff",
+    "label" : "/stuff",
+    "md5_hex" : "5d28f597b39547cacd9fe873932105d8",
+    "utf8_hex" : "2f7374756666"
+  }, {
+    "hash_bits" : "479c6bde650d7ff7",
+    "input" : "edge-cache-000--0",
+    "label" : "edge-cache-000--0",
+    "md5_hex" : "071af799435ffdd52a095b86614da61d",
+    "utf8_hex" : "656467652d63616368652d3030302d2d30"
+  }, {
+    "hash_bits" : "47e5906877f5e1cf",
+    "input" : "edge-cache-000--1",
+    "label" : "edge-cache-000--1",
+    "md5_hex" : "ac8343bfaf0e779477e6fbd8bb1a90d5",
+    "utf8_hex" : "656467652d63616368652d3030302d2d31"
+  }, {
+    "hash_bits" : "47e8288a8adc5790",
+    "input" : "/a%2Fb",
+    "label" : "/a%2Fb",
+    "md5_hex" : "c1445456e2bc8084f3d5df80faf140fb",
+    "utf8_hex" : "2f6125324662"
+  }, {
+    "hash_bits" : "47e5dc63ae349b9d",
+    "input" : "/a/b",
+    "label" : "/a/b",
+    "md5_hex" : "aee31d71a4dce5fe24481547cc863476",
+    "utf8_hex" : "2f612f62"
+  }, {
+    "hash_bits" : "47d43613241bcf79",
+    "input" : "/فیلم",
+    "label" : "/فیلم",
+    "md5_hex" : "50d84c906f3de417a1d71f82f3f7785c",
+    "utf8_hex" : "2fd981db8cd984d985"
+  }, {
+    "hash_bits" : "47ef536583069dd8",
+    "input" : "/café",
+    "label" : "/café",
+    "md5_hex" : "fa9b2c1834eec27fa9d0fc1cd8723abf",
+    "utf8_hex" : "2f636166c3a9"
+  }, {
+    "hash_bits" : "47ef09a30e6289ba",
+    "input" : "/café",
+    "label" : "/café",
+    "md5_hex" : "f84d1873144dd068c4f708a9a6134077",
+    "utf8_hex" : "2f63616665cc81"
+  }, {
+    "hash_bits" : "47d77fa1eeb65b6a",
+    "input" : "/a+b",
+    "label" : "/a+b",
+    "md5_hex" : "5dfe87bad96da76cdb858e86954cdaf4",
+    "utf8_hex" : "2f612b62"
+  } ],
+  "java_commit" : "8fcb7f61523653d7c7c58b39b158bbd7e631ebe4",
+  "keys" : [ {
+    "configured_regex" : null,
+    "explicit_null_regex" : false,
+    "hash_bits" : "47e8585f19269866",
+    "key" : "/a%2Fb//c",
+    "key_hex" : "2f61253246622f2f63",
+    "label" : "missing-regex",
+    "path" : "/a%2Fb//c",
+    "query" : null,
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47caa1a501a7ad26",
+    "key" : "/a%2Fb//ca=one",
+    "key_hex" : "2f61253246622f2f63613d6f6e65",
+    "label" : "empty-regex",
+    "path" : "/a%2Fb//c",
+    "query" : "a=one",
+    "regex" : ""
+  }, {
+    "configured_regex" : null,
+    "explicit_null_regex" : true,
+    "hash_bits" : "47dda6a3360daf29",
+    "key" : "a=one",
+    "key_hex" : "613d6f6e65",
+    "label" : "null-regex-omits-path",
+    "path" : "/a%2Fb//c",
+    "query" : "a=one",
+    "regex" : null
+  }, {
+    "configured_regex" : "(/video)",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47dda6a3360daf29",
+    "key" : "a=one",
+    "key_hex" : "613d6f6e65",
+    "label" : "empty-path",
+    "path" : "",
+    "query" : "a=one",
+    "regex" : "(/video)"
+  }, {
+    "configured_regex" : null,
+    "explicit_null_regex" : false,
+    "hash_bits" : "47e8a3646dbe5c31",
+    "key" : "/فیلم/café",
+    "key_hex" : "2fd981db8cd984d9852f636166c3a9",
+    "label" : "raw-non-ascii",
+    "path" : "/فیلم/café",
+    "query" : "",
+    "regex" : ""
+  }, {
+    "configured_regex" : "(video)(/missing)?(/12)",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47d0deb7632fb9cc",
+    "key" : "videonull/12a=1b=2",
+    "key_hex" : "766964656f6e756c6c2f3132613d31623d32",
+    "label" : "first-find-optional-capture",
+    "path" : "/prefix/video/12",
+    "query" : "b=2&a=1&a=1&c=3",
+    "regex" : "(video)(/missing)?(/12)"
+  }, {
+    "configured_regex" : "video",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47edbead5ef3ec21",
+    "key" : "/prefix/video/12",
+    "key_hex" : "2f7072656669782f766964656f2f3132",
+    "label" : "no-capture",
+    "path" : "/prefix/video/12",
+    "query" : "",
+    "regex" : "video"
+  }, {
+    "configured_regex" : "(/other)",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47d050d4a5011ef9",
+    "key" : "/prefix/video/12ab=2",
+    "key_hex" : "2f7072656669782f766964656f2f313261623d32",
+    "label" : "capture-mismatch",
+    "path" : "/prefix/video/12",
+    "query" : "a=&b=2=",
+    "regex" : "(/other)"
+  }, {
+    "configured_regex" : "(video)",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47ddae94d33b8b9d",
+    "key" : "/Video/Clip",
+    "key_hex" : "2f566964656f2f436c6970",
+    "label" : "case-sensitive",
+    "path" : "/Video/Clip",
+    "query" : "",
+    "regex" : "(video)"
+  }, {
+    "configured_regex" : "(video).(.)",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47c11ff1be8551ea",
+    "key" : "/video/ ",
+    "key_hex" : "2f766964656f2fe280a8",
+    "label" : "java-dot",
+    "path" : "/video/ ",
+    "query" : null,
+    "regex" : "(video).(.)"
+  }, {
+    "configured_regex" : "/.*?(/.*?/).*?(.m3u8)",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47d0031e1907e00d",
+    "key" : "/segment/.m3u8",
+    "key_hex" : "2f7365676d656e742f2e6d337538",
+    "label" : "deployed-pattern",
+    "path" : "/vod/segment/title.m3u8",
+    "query" : null,
+    "regex" : "/.*?(/.*?/).*?(.m3u8)"
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47e4e2f9149d1606",
+    "key" : "/videoa= a=/ +b==b=a=b",
+    "key_hex" : "2f766964656f613d20613d2f202b623d3d623d613d62",
+    "label" : "encoded-delimiters-and-plus",
+    "path" : "/video",
+    "query" : "a=%2F+%2B&a=+&b=%3D&b=a=b",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47e24e885a7da08d",
+    "key" : "/videoab",
+    "key_hex" : "2f766964656f6162",
+    "label" : "bare-allowed-name",
+    "path" : "/video",
+    "query" : "a&&b=&=discarded&a==",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "error" : "ArrayIndexOutOfBoundsException",
+    "explicit_null_regex" : false,
+    "label" : "bare-equals-rejected",
+    "path" : "/video",
+    "query" : "a=x&=",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "error" : "IllegalArgumentException",
+    "explicit_null_regex" : false,
+    "label" : "malformed-percent-rejected-even-if-unselected",
+    "path" : "/video",
+    "query" : "a=ok&discarded=%GG",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "error" : "IllegalArgumentException",
+    "explicit_null_regex" : false,
+    "label" : "incomplete-percent-rejected",
+    "path" : "/video",
+    "query" : "a=%",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47e6f8da98eada3e",
+    "key" : "/videoa=\u0012b=\u001F",
+    "key_hex" : "2f766964656f613d12623d1f",
+    "label" : "arabic-indic-hex",
+    "path" : "/video",
+    "query" : "a=%١٢&b=%١F",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47b9948b642ee6d2",
+    "key" : "/videoa=\u0005",
+    "key_hex" : "2f766964656f613d05",
+    "label" : "devanagari-hex",
+    "path" : "/video",
+    "query" : "a=%०५",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47d1294657f0bbe2",
+    "key" : "/videoa=\u000F",
+    "key_hex" : "2f766964656f613d0f",
+    "label" : "fullwidth-hex",
+    "path" : "/video",
+    "query" : "a=%０Ｆ",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47cb6724e0f88063",
+    "key" : "/videoa=\u0000b=\u0000",
+    "key_hex" : "2f766964656f613d00623d00",
+    "label" : "signed-percent-zero",
+    "path" : "/video",
+    "query" : "a=%-0&b=%-٠",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "error" : "IllegalArgumentException",
+    "explicit_null_regex" : false,
+    "label" : "negative-percent-rejected",
+    "path" : "/video",
+    "query" : "a=%-1",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "error" : "IllegalArgumentException",
+    "explicit_null_regex" : false,
+    "label" : "supplementary-digit-rejected",
+    "path" : "/video",
+    "query" : "a=%\uD835\uDFD90",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47da56053e20eb9a",
+    "key" : "/videoa=�b=�",
+    "key_hex" : "2f766964656f613defbfbd623defbfbd",
+    "label" : "invalid-utf8-escaped",
+    "path" : "/video",
+    "query" : "a=%ED%A0%80&b=%FF",
+    "regex" : ""
+  }, {
+    "configured_regex" : "",
+    "explicit_null_regex" : false,
+    "hash_bits" : "47dfc56f06d5c440",
+    "key" : "/video\uD800\uDC00=a=z",
+    "key_hex" : "2f766964656ff09080803d61ee80803d7a",
+    "label" : "utf16-sort-order",
+    "path" : "/video",
+    "query" : "%EE%80%80=z&%F0%90%80%80=a",
+    "regex" : ""
+  } ],
+  "ranks" : [ {
+    "key" : "/stuff",
+    "label" : "fixture-caches",
+    "limit" : 2,
+    "limited" : [ "edge-cache-001", "edge-cache-002" ],
+    "nodes" : [ {
+      "count" : 4,
+      "generated" : true,
+      "hash_id" : "edge-cache-000",
+      "id" : "edge-cache-000",
+      "order" : 0,
+      "point_bits" : [ "479c6bde650d7ff7", "47baf517ce8dc0c4", "47e557d57083d4e9", "47e5906877f5e1cf" ]
+    }, {
+      "count" : 4,
+      "generated" : true,
+      "hash_id" : "edge-cache-001",
+      "id" : "edge-cache-001",
+      "order" : 0,
+      "point_bits" : [ "47d17b6be938a5fa", "47d846d643099d51", "47e974ab8485cf60", "47eb8ff879c67dd2" ]
+    }, {
+      "count" : 4,
+      "generated" : true,
+      "hash_id" : "edge-cache-002",
+      "id" : "edge-cache-002",
+      "order" : 0,
+      "point_bits" : [ "478d82405f99992b", "47e388ea71be8abf", "47e7fcffe63c8a59", "47ecacc553db35fc" ]
+    } ],
+    "rank" : [ {
+      "delta_bits" : "478f931ba396ffe0",
+      "id" : "edge-cache-001",
+      "nearest_bits" : "47d846d643099d51"
+    }, {
+      "delta_bits" : "47cf8f2efb206058",
+      "id" : "edge-cache-002",
+      "nearest_bits" : "47e388ea71be8abf"
+    }, {
+      "delta_bits" : "47d08cf772497521",
+      "id" : "edge-cache-000",
+      "nearest_bits" : "47baf517ce8dc0c4"
+    } ],
+    "sample_count" : 32,
+    "shuffle" : true,
+    "shuffle_support" : [ "edge-cache-001", "edge-cache-002" ],
+    "unlimited" : [ "edge-cache-001", "edge-cache-002", "edge-cache-000" ]
+  }, {
+    "key" : "/stuff",
+    "label" : "collision",
+    "limit" : 6,
+    "limited" : [ "zero-negative-3", "zero-negative-2", "zero-negative", "first", "second", "zero-first" ],
+    "nodes" : [ {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "zero-first",
+      "order" : 0,
+      "point_bits" : [ ]
+    }, {
+      "count" : 2,
+      "generated" : true,
+      "hash_id" : "same",
+      "id" : "first",
+      "order" : 0,
+      "point_bits" : [ "47e203895680ec94", "47ed0399e23a6e10" ]
+    }, {
+      "count" : 2,
+      "generated" : true,
+      "hash_id" : "same",
+      "id" : "second",
+      "order" : 0,
+      "point_bits" : [ "47e203895680ec94", "47ed0399e23a6e10" ]
+    }, {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "zero-negative",
+      "order" : -1,
+      "point_bits" : [ ]
+    }, {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "zero-negative-2",
+      "order" : -2,
+      "point_bits" : [ ]
+    }, {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "zero-negative-3",
+      "order" : -3,
+      "point_bits" : [ ]
+    } ],
+    "rank" : [ {
+      "delta_bits" : "47c979aa8e29e7a9",
+      "id" : "zero-negative-3",
+      "nearest_bits" : null
+    }, {
+      "delta_bits" : "47c979aa8e29e7aa",
+      "id" : "zero-negative-2",
+      "nearest_bits" : null
+    }, {
+      "delta_bits" : "47c979aa8e29e7ab",
+      "id" : "zero-negative",
+      "nearest_bits" : null
+    }, {
+      "delta_bits" : "47c979aa8e29e7ac",
+      "id" : "first",
+      "nearest_bits" : "47e203895680ec94"
+    }, {
+      "delta_bits" : "47c979aa8e29e7ad",
+      "id" : "second",
+      "nearest_bits" : "47e203895680ec94"
+    }, {
+      "delta_bits" : "47c979aa8e29e7ae",
+      "id" : "zero-first",
+      "nearest_bits" : null
+    } ],
+    "shuffle" : false,
+    "unlimited" : [ "zero-negative-3", "zero-negative-2", "zero-negative", "first", "second", "zero-first" ]
+  }, {
+    "key" : "/stuff",
+    "label" : "all-zero-signed",
+    "limit" : 4,
+    "limited" : [ "negative-1", "middle", "middle-tie", "positive" ],
+    "nodes" : [ {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "positive",
+      "order" : 5,
+      "point_bits" : [ ]
+    }, {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "middle",
+      "order" : 0,
+      "point_bits" : [ ]
+    }, {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "negative-1",
+      "order" : -1,
+      "point_bits" : [ ]
+    }, {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "middle-tie",
+      "order" : 0,
+      "point_bits" : [ ]
+    } ],
+    "rank" : [ {
+      "delta_bits" : "0000000000000000",
+      "id" : "negative-1",
+      "nearest_bits" : null
+    }, {
+      "delta_bits" : "0000000000000001",
+      "id" : "middle",
+      "nearest_bits" : null
+    }, {
+      "delta_bits" : "0000000000000002",
+      "id" : "middle-tie",
+      "nearest_bits" : null
+    }, {
+      "delta_bits" : "0000000000000003",
+      "id" : "positive",
+      "nearest_bits" : null
+    } ],
+    "sample_count" : 32,
+    "shuffle" : true,
+    "shuffle_support" : [ "middle", "middle-tie", "negative-1", "positive" ],
+    "unlimited" : [ "negative-1", "middle", "middle-tie", "positive" ]
+  }, {
+    "key" : "/stuff",
+    "label" : "exact-zero-delta",
+    "limit" : 5,
+    "limited" : [ "exact", "exact-duplicate", "positive", "negative-1" ],
+    "nodes" : [ {
+      "count" : 1,
+      "generated" : false,
+      "hash_id" : null,
+      "id" : "exact",
+      "order" : 0,
+      "point_bits" : [ "47d74a3d65ece552" ]
+    }, {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "negative-1",
+      "order" : -1,
+      "point_bits" : [ ]
+    }, {
+      "count" : 0,
+      "generated" : true,
+      "hash_id" : "unused",
+      "id" : "positive",
+      "order" : 1,
+      "point_bits" : [ ]
+    }, {
+      "count" : 1,
+      "generated" : false,
+      "hash_id" : null,
+      "id" : "exact-duplicate",
+      "order" : 0,
+      "point_bits" : [ "47d74a3d65ece552" ]
+    } ],
+    "rank" : [ {
+      "delta_bits" : "0000000000000000",
+      "id" : "exact",
+      "nearest_bits" : "47d74a3d65ece552"
+    }, {
+      "delta_bits" : "0000000000000001",
+      "id" : "exact-duplicate",
+      "nearest_bits" : "47d74a3d65ece552"
+    }, {
+      "delta_bits" : "0000000000000002",
+      "id" : "positive",
+      "nearest_bits" : null
+    }, {
+      "delta_bits" : "ffffffffffffffff",
+      "id" : "negative-1",
+      "nearest_bits" : null
+    } ],
+    "shuffle" : false,
+    "unlimited" : [ "exact", "exact-duplicate", "positive", "negative-1" ]
+  }, {
+    "key" : "/stuff",
+    "label" : "midpoint-and-boundaries",
+    "limit" : 1,
+    "limited" : [ "midpoint" ],
+    "nodes" : [ {
+      "count" : 2,
+      "generated" : false,
+      "hash_id" : null,
+      "id" : "midpoint",
+      "order" : 0,
+      "point_bits" : [ "47d74a3d65ece551", "47d74a3d65ece553" ]
+    }, {
+      "count" : 2,
+      "generated" : false,
+      "hash_id" : null,
+      "id" : "below-both",
+      "order" : 0,
+      "point_bits" : [ "47d74a3d65ece553", "47d74a3d65ece554" ]
+    }, {
+      "count" : 2,
+      "generated" : false,
+      "hash_id" : null,
+      "id" : "above-both",
+      "order" : 0,
+      "point_bits" : [ "47d74a3d65ece550", "47d74a3d65ece551" ]
+    } ],
+    "rank" : [ {
+      "delta_bits" : "4490000000000000",
+      "id" : "midpoint",
+      "nearest_bits" : "47d74a3d65ece551"
+    }, {
+      "delta_bits" : "4490000000000001",
+      "id" : "below-both",
+      "nearest_bits" : "47d74a3d65ece553"
+    }, {
+      "delta_bits" : "4490000000000002",
+      "id" : "above-both",
+      "nearest_bits" : "47d74a3d65ece551"
+    } ],
+    "shuffle" : false,
+    "unlimited" : [ "midpoint", "below-both", "above-both" ]
+  }, {
+    "key" : "/stuff",
+    "label" : "negative-limit",
+    "limit" : -1,
+    "limited" : [ ],
+    "nodes" : [ {
+      "count" : 1,
+      "generated" : false,
+      "hash_id" : null,
+      "id" : "single",
+      "order" : 0,
+      "point_bits" : [ "47d74a3d65ece552" ]
+    } ],
+    "rank" : [ {
+      "delta_bits" : "0000000000000000",
+      "id" : "single",
+      "nearest_bits" : "47d74a3d65ece552"
+    } ],
+    "shuffle" : false,
+    "unlimited" : [ "single" ]
+  }, {
+    "key" : "/stuff",
+    "label" : "no-candidates",
+    "limit" : 1,
+    "limited" : [ ],
+    "nodes" : [ ],
+    "rank" : [ ],
+    "shuffle" : false,
+    "unlimited" : [ ]
+  } ]
+}

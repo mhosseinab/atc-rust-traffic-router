@@ -1,0 +1,922 @@
+{
+  "cases" : [ {
+    "config" : "crconfig.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : null,
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ "edge-cache-001", "edge-cache-002" ],
+      "hash_bits" : "47d74a3d65ece552",
+      "headers" : {
+        "Location" : [ "http://edge-cache-002.http-only-test.thecdn.example.com:8090/stuff" ],
+        "X-Oracle-Lab" : [ "http-only-test" ]
+      },
+      "key" : "/stuff",
+      "location" : "http://edge-cache-002.http-only-test.thecdn.example.com:8090/stuff",
+      "ranked" : [ "edge-cache-002", "edge-cache-001" ],
+      "reason" : "CZ",
+      "result_url" : "http://edge-cache-002.http-only-test.thecdn.example.com:8090/stuff",
+      "routed_delivery_service" : "http-only-test",
+      "status" : 302,
+      "winner" : "edge-cache-002"
+    },
+    "id" : "06-1-normal",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/stuff",
+      "query" : null,
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : null,
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ "edge-cache-001" ],
+      "hash_bits" : "47d74a3d65ece552",
+      "headers" : {
+        "Location" : [ "http://edge-cache-001.http-only-test.thecdn.example.com:8090/stuff" ],
+        "X-Oracle-Lab" : [ "http-only-test" ]
+      },
+      "key" : "/stuff",
+      "location" : "http://edge-cache-001.http-only-test.thecdn.example.com:8090/stuff",
+      "ranked" : [ "edge-cache-001" ],
+      "reason" : "CZ",
+      "result_url" : "http://edge-cache-001.http-only-test.thecdn.example.com:8090/stuff",
+      "routed_delivery_service" : "http-only-test",
+      "status" : 302,
+      "winner" : "edge-cache-001"
+    },
+    "health_sequence" : [ {
+      "state" : {
+        "caches" : {
+          "edge-cache-001" : {
+            "isAvailable" : true
+          },
+          "edge-cache-002" : {
+            "isAvailable" : true
+          }
+        },
+        "deliveryServices" : {
+          "http-only-test" : {
+            "isAvailable" : true
+          }
+        }
+      },
+      "timestamp_ms" : 1000
+    }, {
+      "state" : {
+        "caches" : {
+          "edge-cache-001" : {
+            "isAvailable" : true
+          },
+          "edge-cache-002" : {
+            "isAvailable" : false
+          }
+        },
+        "deliveryServices" : {
+          "http-only-test" : {
+            "isAvailable" : true
+          }
+        }
+      },
+      "timestamp_ms" : 2000
+    } ],
+    "id" : "06-1-cache-down",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/stuff",
+      "query" : null,
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : false
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : null,
+      "detail" : "DS_NOT_FOUND",
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ ],
+      "hash_bits" : null,
+      "headers" : { },
+      "key" : null,
+      "location" : null,
+      "ranked" : [ ],
+      "reason" : "DS_MISS",
+      "result_url" : null,
+      "routed_delivery_service" : null,
+      "status" : 503,
+      "winner" : null
+    },
+    "id" : "06-2-no-ds",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.unknown.example.test",
+      "path" : "/stuff",
+      "query" : null,
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : "DS_NO_BYPASS",
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ ],
+      "hash_bits" : null,
+      "headers" : { },
+      "key" : null,
+      "location" : null,
+      "ranked" : [ ],
+      "reason" : "MISS",
+      "result_url" : null,
+      "routed_delivery_service" : null,
+      "status" : 503,
+      "winner" : null
+    },
+    "id" : "06-2-unavailable",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/stuff",
+      "query" : null,
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : false
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : "DS_NO_BYPASS",
+      "effective_client_ip" : "192.0.2.9",
+      "eligible" : [ ],
+      "hash_bits" : null,
+      "headers" : { },
+      "key" : null,
+      "location" : null,
+      "ranked" : [ ],
+      "reason" : "MISS",
+      "result_url" : null,
+      "routed_delivery_service" : "http-only-test",
+      "status" : 503,
+      "winner" : null
+    },
+    "id" : "06-2-coverage-only-miss",
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/stuff",
+      "query" : null,
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : "DS_TLS_MISMATCH",
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ ],
+      "hash_bits" : null,
+      "headers" : { },
+      "key" : null,
+      "location" : null,
+      "ranked" : [ ],
+      "reason" : "ERROR",
+      "result_url" : null,
+      "routed_delivery_service" : null,
+      "status" : 503,
+      "winner" : null
+    },
+    "id" : "06-3-tls-mismatch",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/stuff",
+      "query" : null,
+      "raw_uri" : "/stuff",
+      "secure" : true
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : null,
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ "edge-cache-001", "edge-cache-002" ],
+      "hash_bits" : "47e5dc63ae349b9d",
+      "headers" : {
+        "Location" : [ "http://edge-cache-002.http-only-test.thecdn.example.com:8090/a%2fb?q=%2f" ],
+        "X-Oracle-Lab" : [ "http-only-test" ]
+      },
+      "key" : "/a/b",
+      "location" : "http://edge-cache-002.http-only-test.thecdn.example.com:8090/a%2fb?q=%2f",
+      "ranked" : [ "edge-cache-002", "edge-cache-001" ],
+      "reason" : "CZ",
+      "result_url" : "http://edge-cache-002.http-only-test.thecdn.example.com:8090/a%2fb?q=%2f",
+      "routed_delivery_service" : "http-only-test",
+      "status" : 302,
+      "winner" : "edge-cache-002"
+    },
+    "id" : "06-3-raw-path",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/a/b",
+      "query" : "q=%2f",
+      "raw_uri" : "/a%2fb",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-bypass.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : "DS_CZ_ONLY",
+      "effective_client_ip" : "192.0.2.9",
+      "eligible" : [ ],
+      "hash_bits" : null,
+      "headers" : {
+        "Location" : [ "http://origin.example.test:8181/stuff?token=abc" ],
+        "X-Oracle-Lab" : [ "http-only-test" ]
+      },
+      "key" : null,
+      "location" : "http://origin.example.test:8181/stuff?token=abc",
+      "ranked" : [ ],
+      "reason" : "DS_REDIRECT",
+      "result_url" : "http://origin.example.test:8181/stuff?token=abc",
+      "routed_delivery_service" : "http-only-test",
+      "status" : 302,
+      "winner" : null
+    },
+    "id" : "06-2-failure-url",
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/stuff",
+      "query" : "token=abc",
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-bypass.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : null,
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ ],
+      "hash_bits" : null,
+      "headers" : {
+        "Location" : [ "http://origin.example.test:8181/stuff" ]
+      },
+      "key" : null,
+      "location" : "http://origin.example.test:8181/stuff",
+      "ranked" : [ ],
+      "reason" : "DS_REDIRECT",
+      "result_url" : "http://origin.example.test:8181/stuff",
+      "routed_delivery_service" : null,
+      "status" : 302,
+      "winner" : null
+    },
+    "id" : "06-2-unavailable-failure-url",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/stuff",
+      "query" : null,
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : false
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-strip.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "http-only-test",
+      "detail" : null,
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ "edge-cache-001", "edge-cache-002" ],
+      "hash_bits" : "47daacea7bb11bdc",
+      "headers" : {
+        "Location" : [ "http://edge-cache-001.http-only-test.thecdn.example.com:8090/a%252fb?x=1&x=3&b=2" ],
+        "X-Oracle-Lab" : [ "http-only-test" ]
+      },
+      "key" : "/a/bx=1x=3",
+      "location" : "http://edge-cache-001.http-only-test.thecdn.example.com:8090/a%252fb?x=1&x=3&b=2",
+      "ranked" : [ "edge-cache-001", "edge-cache-002" ],
+      "reason" : "CZ",
+      "result_url" : "http://edge-cache-001.http-only-test.thecdn.example.com:8090/a%252fb?x=1&x=3&b=2",
+      "routed_delivery_service" : "http-only-test",
+      "status" : 302,
+      "winner" : "edge-cache-001"
+    },
+    "id" : "06-3-strip-special",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/a/b",
+      "query" : "x=1&fakeClientIpAddress=12.34.56.78&b=2&x=3&trred=true",
+      "raw_uri" : "/a%2fb",
+      "secure" : false,
+      "servlet_peer" : "127.0.0.1"
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-strip.json",
+    "expected" : {
+      "body" : "{\"locations\":[\"http://edge-cache-001.http-only-test.thecdn.example.com:8090/a%252fb?format=json&x=1\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service" : "http-only-test",
+      "detail" : null,
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ "edge-cache-001", "edge-cache-002" ],
+      "hash_bits" : "47d3e25c6154b510",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "X-Oracle-Lab" : [ "http-only-test" ]
+      },
+      "key" : "/a/bx=1",
+      "location" : null,
+      "ranked" : [ "edge-cache-001", "edge-cache-002" ],
+      "reason" : "CZ",
+      "result_url" : "http://edge-cache-001.http-only-test.thecdn.example.com:8090/a%252fb?format=json&x=1",
+      "routed_delivery_service" : "http-only-test",
+      "status" : 200,
+      "winner" : "edge-cache-001"
+    },
+    "id" : "06-3-multi-format",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/a/b",
+      "query" : "format=json&trred=FaLsE&x=1",
+      "raw_uri" : "/a%2fb",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-strip.json",
+    "expected" : {
+      "body" : "{\"location\": \"http://edge-cache-001.http-only-test.thecdn.example.com:8090/a%252fb?format=json&x=1\" }\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service" : "http-only-test",
+      "detail" : null,
+      "effective_client_ip" : "12.34.56.78",
+      "eligible" : [ "edge-cache-001", "edge-cache-002" ],
+      "hash_bits" : "47d3e25c6154b510",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "X-Oracle-Lab" : [ "http-only-test" ]
+      },
+      "key" : "/a/bx=1",
+      "location" : null,
+      "ranked" : [ "edge-cache-001", "edge-cache-002" ],
+      "reason" : "CZ",
+      "result_url" : "http://edge-cache-001.http-only-test.thecdn.example.com:8090/a%252fb?format=json&x=1",
+      "routed_delivery_service" : "http-only-test",
+      "status" : 200,
+      "winner" : "edge-cache-001"
+    },
+    "id" : "06-3-single-format",
+    "request" : {
+      "client_ip" : "12.34.56.78",
+      "host" : "tr.http-only-test.bar",
+      "path" : "/a/b",
+      "query" : "format=json&x=1",
+      "raw_uri" : "/a%2fb",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "http-only-test" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-geo.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "geo-external",
+      "detail" : null,
+      "effective_client_ip" : "192.0.2.9",
+      "eligible" : [ ],
+      "geo_provider_lookups" : 0,
+      "geo_redirect_url_type" : "NOT_DS_URL",
+      "geo_retry_location" : null,
+      "hash_bits" : null,
+      "headers" : {
+        "Location" : [ "https://restriction.example.test:8443/denied%2fregion?reason=limited" ],
+        "X-Oracle-Lab" : [ "geo-external" ]
+      },
+      "key" : null,
+      "location" : "https://restriction.example.test:8443/denied%2fregion?reason=limited",
+      "ranked" : [ ],
+      "reason" : "GEO_REDIRECT",
+      "result_url" : "https://restriction.example.test:8443/denied%2fregion?reason=limited",
+      "routed_delivery_service" : "geo-external",
+      "status" : 302,
+      "winner" : null
+    },
+    "id" : "06-2-geo-external",
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "tr.geo-external.bar",
+      "path" : "/stuff",
+      "query" : "token=abc",
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "geo-external" : {
+          "isAvailable" : true
+        },
+        "geo-invalid" : {
+          "isAvailable" : true
+        },
+        "geo-relative" : {
+          "isAvailable" : true
+        },
+        "geo-same" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-geo.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "geo-invalid",
+      "detail" : "GEO_NO_CACHE_FOUND",
+      "effective_client_ip" : "192.0.2.9",
+      "eligible" : [ ],
+      "geo_provider_lookups" : 0,
+      "geo_redirect_url_type" : "INVALID_URL",
+      "geo_retry_location" : null,
+      "hash_bits" : null,
+      "headers" : {
+        "Location" : [ "http://origin.example.test:8181/stuff?token=abc" ],
+        "X-Oracle-Lab" : [ "geo-invalid" ]
+      },
+      "key" : null,
+      "location" : "http://origin.example.test:8181/stuff?token=abc",
+      "ranked" : [ ],
+      "reason" : "DS_REDIRECT",
+      "result_url" : "http://origin.example.test:8181/stuff?token=abc",
+      "routed_delivery_service" : "geo-invalid",
+      "status" : 302,
+      "winner" : null
+    },
+    "id" : "06-2-geo-invalid",
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "tr.geo-invalid.bar",
+      "path" : "/stuff",
+      "query" : "token=abc",
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "geo-external" : {
+          "isAvailable" : true
+        },
+        "geo-invalid" : {
+          "isAvailable" : true
+        },
+        "geo-relative" : {
+          "isAvailable" : true
+        },
+        "geo-same" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-geo.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "geo-relative",
+      "detail" : null,
+      "effective_client_ip" : "192.0.2.9",
+      "eligible" : [ "edge-cache-001", "edge-cache-002" ],
+      "geo_provider_lookups" : 1,
+      "geo_redirect_url_type" : "DS_URL",
+      "geo_retry_location" : {
+        "latitude" : 41.881944,
+        "longitude" : -87.627778
+      },
+      "hash_bits" : "47d74a3d65ece552",
+      "headers" : {
+        "Location" : [ "http://edge-cache-002.geo-relative.thecdn.example.com:8090/stuff?token=abc" ],
+        "X-Oracle-Lab" : [ "geo-relative" ]
+      },
+      "key" : "/stuff",
+      "location" : "http://edge-cache-002.geo-relative.thecdn.example.com:8090/stuff?token=abc",
+      "ranked" : [ "edge-cache-002", "edge-cache-001" ],
+      "reason" : "GEO_REDIRECT",
+      "result_url" : "http://edge-cache-002.geo-relative.thecdn.example.com:8090/stuff?token=abc",
+      "routed_delivery_service" : "geo-relative",
+      "status" : 302,
+      "winner" : "edge-cache-002"
+    },
+    "id" : "06-2-geo-relative",
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "tr.geo-relative.bar",
+      "path" : "/stuff",
+      "query" : "token=abc",
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "geo-external" : {
+          "isAvailable" : true
+        },
+        "geo-invalid" : {
+          "isAvailable" : true
+        },
+        "geo-relative" : {
+          "isAvailable" : true
+        },
+        "geo-same" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-geo.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "geo-same",
+      "detail" : null,
+      "effective_client_ip" : "192.0.2.9",
+      "eligible" : [ "edge-cache-001", "edge-cache-002" ],
+      "geo_provider_lookups" : 1,
+      "geo_redirect_url_type" : "DS_URL",
+      "geo_retry_location" : {
+        "latitude" : 39.0,
+        "longitude" : -105.0
+      },
+      "hash_bits" : "47d74a3d65ece552",
+      "headers" : {
+        "Location" : [ "http://edge-cache-002.geo-same.thecdn.example.com:8090/stuff?token=abc" ],
+        "X-Oracle-Lab" : [ "geo-same" ]
+      },
+      "key" : "/stuff",
+      "location" : "http://edge-cache-002.geo-same.thecdn.example.com:8090/stuff?token=abc",
+      "ranked" : [ "edge-cache-002", "edge-cache-001" ],
+      "reason" : "GEO_REDIRECT",
+      "result_url" : "http://edge-cache-002.geo-same.thecdn.example.com:8090/stuff?token=abc",
+      "routed_delivery_service" : "geo-same",
+      "status" : 302,
+      "winner" : "edge-cache-002"
+    },
+    "id" : "06-2-geo-same-ds",
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "geolocation" : {
+        "latitude" : 39.0,
+        "longitude" : -105.0
+      },
+      "host" : "tr.geo-same.bar",
+      "path" : "/stuff",
+      "query" : "token=abc",
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "geo-external" : {
+          "isAvailable" : true
+        },
+        "geo-invalid" : {
+          "isAvailable" : true
+        },
+        "geo-relative" : {
+          "isAvailable" : true
+        },
+        "geo-same" : {
+          "isAvailable" : true
+        }
+      }
+    }
+  }, {
+    "config" : "crconfig-geo.json",
+    "expected" : {
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service" : "geo-same",
+      "detail" : "GEO_NO_CACHE_FOUND",
+      "effective_client_ip" : "192.0.2.9",
+      "eligible" : [ ],
+      "geo_provider_lookups" : 1,
+      "geo_redirect_url_type" : "DS_URL",
+      "geo_retry_location" : {
+        "latitude" : 39.0,
+        "longitude" : -105.0
+      },
+      "hash_bits" : null,
+      "headers" : {
+        "Location" : [ "http://origin.example.test:8181/stuff?token=abc" ],
+        "X-Oracle-Lab" : [ "geo-same" ]
+      },
+      "key" : null,
+      "location" : "http://origin.example.test:8181/stuff?token=abc",
+      "ranked" : [ ],
+      "reason" : "DS_REDIRECT",
+      "result_url" : "http://origin.example.test:8181/stuff?token=abc",
+      "routed_delivery_service" : "geo-same",
+      "status" : 302,
+      "winner" : null
+    },
+    "id" : "06-2-geo-retry-no-cache",
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "geolocation" : {
+        "latitude" : 39.0,
+        "longitude" : -105.0
+      },
+      "host" : "tr.geo-same.bar",
+      "path" : "/stuff",
+      "query" : "token=abc",
+      "raw_uri" : "/stuff",
+      "secure" : false
+    },
+    "state" : {
+      "caches" : {
+        "edge-cache-001" : {
+          "isAvailable" : true
+        },
+        "edge-cache-002" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "geo-external" : {
+          "isAvailable" : true
+        },
+        "geo-invalid" : {
+          "isAvailable" : true
+        },
+        "geo-relative" : {
+          "isAvailable" : true
+        },
+        "geo-same" : {
+          "isAvailable" : true,
+          "disabledLocations" : [ "location-0" ]
+        }
+      }
+    }
+  } ],
+  "java_commit" : "8fcb7f61523653d7c7c58b39b158bbd7e631ebe4",
+  "java_runtime" : "11.0.33.1+1"
+}

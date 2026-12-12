@@ -1,0 +1,12 @@
+{
+  "response": [
+    {
+      "deliveryService": "steering-test-1",
+      "targets": [
+        {
+          "deliveryService": "steering-target-1",
+          "weight": "2000"
+        },
+        {
+          "deliveryService": "steering-target-2",
+          "weight": "80

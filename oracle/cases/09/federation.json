@@ -1,0 +1,19 @@
+{
+  "response": [
+    {
+      "deliveryService": "federation-test",
+      "mappings": [
+        {
+          "resolve4": [
+            "198.51.100.10/32"
+          ],
+          "resolve6": [
+            "2001:db8:ffff::10/128"
+          ],
+          "ttl": "30",
+          "cname": "federated.example.test."
+        }
+      ]
+    }
+  ]
+}

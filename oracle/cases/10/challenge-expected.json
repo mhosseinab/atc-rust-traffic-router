@@ -1,0 +1,209 @@
+{
+  "add": {
+    "advanced": true,
+    "challenge_txt_tcp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "_acme-challenge.dns-test.thecdn.example.com.",
+          "ttl": 10,
+          "type": "TXT",
+          "value": [
+            "s10-public-lab-challenge"
+          ]
+        }
+      ],
+      "rcode": 0
+    },
+    "challenge_txt_udp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "_acme-challenge.dns-test.thecdn.example.com.",
+          "ttl": 10,
+          "type": "TXT",
+          "value": [
+            "s10-public-lab-challenge"
+          ]
+        }
+      ],
+      "rcode": 0
+    },
+    "static_entries": [
+      {
+        "name": "unrelated",
+        "ttl": 60,
+        "type": "A",
+        "value": "192.0.2.77"
+      },
+      {
+        "name": "_acme-challenge",
+        "ttl": 10,
+        "type": "TXT",
+        "value": "s10-public-lab-challenge"
+      }
+    ],
+    "unrelated_a_tcp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "unrelated.dns-test.thecdn.example.com.",
+          "ttl": 60,
+          "type": "A",
+          "value": "192.0.2.77"
+        }
+      ],
+      "rcode": 0
+    },
+    "unrelated_a_udp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "unrelated.dns-test.thecdn.example.com.",
+          "ttl": 60,
+          "type": "A",
+          "value": "192.0.2.77"
+        }
+      ],
+      "rcode": 0
+    },
+    "used": true
+  },
+  "baseline": {
+    "advanced": false,
+    "challenge_txt_tcp": {
+      "answer": [],
+      "rcode": 3
+    },
+    "challenge_txt_udp": {
+      "answer": [],
+      "rcode": 3
+    },
+    "static_entries": [
+      {
+        "name": "unrelated",
+        "ttl": 60,
+        "type": "A",
+        "value": "192.0.2.77"
+      }
+    ],
+    "unrelated_a_tcp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "unrelated.dns-test.thecdn.example.com.",
+          "ttl": 60,
+          "type": "A",
+          "value": "192.0.2.77"
+        }
+      ],
+      "rcode": 0
+    },
+    "unrelated_a_udp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "unrelated.dns-test.thecdn.example.com.",
+          "ttl": 60,
+          "type": "A",
+          "value": "192.0.2.77"
+        }
+      ],
+      "rcode": 0
+    },
+    "used": true
+  },
+  "invalid": {
+    "advanced": false,
+    "challenge_txt_tcp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "_acme-challenge.dns-test.thecdn.example.com.",
+          "ttl": 10,
+          "type": "TXT",
+          "value": [
+            "s10-public-lab-challenge"
+          ]
+        }
+      ],
+      "rcode": 0
+    },
+    "challenge_txt_udp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "_acme-challenge.dns-test.thecdn.example.com.",
+          "ttl": 10,
+          "type": "TXT",
+          "value": [
+            "s10-public-lab-challenge"
+          ]
+        }
+      ],
+      "rcode": 0
+    },
+    "static_entries": [
+      {
+        "name": "unrelated",
+        "ttl": 60,
+        "type": "A",
+        "value": "192.0.2.77"
+      },
+      {
+        "name": "_acme-challenge",
+        "ttl": 10,
+        "type": "TXT",
+        "value": "s10-public-lab-challenge"
+      }
+    ],
+    "unrelated_a_tcp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "unrelated.dns-test.thecdn.example.com.",
+          "ttl": 60,
+          "type": "A",
+          "value": "192.0.2.77"
+        }
+      ],
+      "rcode": 0
+    },
+    "unrelated_a_udp": {
+      "answer": [
+        {
+          "class": 1,
+          "name": "unrelated.dns-test.thecdn.example.com.",
+          "ttl": 60,
+          "type": "A",
+          "value": "192.0.2.77"
+        }
+      ],
+      "rcode": 0
+    },
+    "used": false
+  },
+  "remove": {
+    "advanced": true,
+    "challenge_txt_tcp": {
+      "answer": [],
+      "rcode": 3
+    },
+    "challenge_txt_udp": {
+      "answer": [],
+      "rcode": 3
+    },
+    "static_entries": [
+      0
+    ],
+    "unrelated_a_tcp": {
+      "answer": [],
+      "rcode": 3
+    },
+    "unrelated_a_udp": {
+      "answer": [],
+      "rcode": 3
+    },
+    "used": true
+  }
+}

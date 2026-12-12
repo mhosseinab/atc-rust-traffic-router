@@ -1,0 +1,28 @@
+{
+  "acceptedStateBeforeConfig": true,
+  "cache": {
+    "explicitDown": false,
+    "healthy": true,
+    "missing": false
+  },
+  "configUrls": [
+    "http://first.invalid:80/publish/CrConfig?json",
+    "http://second.invalid:88/publish/CrConfig?json",
+    "http://first.invalid:80/publish/CrConfig?json"
+  ],
+  "equalAccepted": false,
+  "java_commit": "8fcb7f61523653d7c7c58b39b158bbd7e631ebe4",
+  "olderAccepted": false,
+  "service": {
+    "explicitDown": false,
+    "locationAvailableAfterOmission": false,
+    "missing": true,
+    "omittedAfterExplicit": true
+  },
+  "stateUrls": [
+    "http://first.invalid:80/publish/CrStates",
+    "http://second.invalid:88/publish/CrStates",
+    "http://first.invalid:80/publish/CrStates"
+  ],
+  "timestampSeconds": 1465084800
+}

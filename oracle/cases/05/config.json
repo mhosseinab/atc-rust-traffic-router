@@ -1,0 +1,491 @@
+{
+  "config": {
+    "domain_name": "example.invalid"
+  },
+  "contentRouters": {
+    "tr": {
+      "fqdn": "tr.example.invalid",
+      "ip": "192.0.2.100",
+      "ip6": "2001:db8:ffff::100",
+      "port": 80,
+      "profile": "TR_PROFILE",
+      "status": "ONLINE"
+    }
+  },
+  "stats": {
+    "date": 1
+  },
+  "monitors": {
+    "monitor": {
+      "port": 80,
+      "status": "ONLINE",
+      "location": "outer",
+      "ip6": "2001:db8:ffff::101",
+      "fqdn": "monitor.example.invalid",
+      "ip": "192.0.2.101",
+      "profile": "MONITOR"
+    }
+  },
+  "edgeLocations": {
+    "outer": {
+      "latitude": 40,
+      "longitude": -100
+    },
+    "inner": {
+      "latitude": 41,
+      "longitude": -101
+    },
+    "v6-outer": {
+      "latitude": 42,
+      "longitude": -102
+    },
+    "v6-inner": {
+      "latitude": 43,
+      "longitude": -103
+    },
+    "primary": {
+      "latitude": 44,
+      "longitude": -104,
+      "backupLocations": {
+        "list": [
+          "not-configured",
+          "backup-down",
+          "backup-good"
+        ],
+        "fallbackToClosest": false
+      }
+    },
+    "suppressed": {
+      "latitude": 45,
+      "longitude": -105,
+      "backupLocations": {
+        "list": [
+          "not-configured",
+          "backup-down"
+        ],
+        "fallbackToClosest": false
+      }
+    },
+    "backup-down": {
+      "latitude": 46,
+      "longitude": -106
+    },
+    "backup-good": {
+      "latitude": 47,
+      "longitude": -107
+    },
+    "deep-origin": {
+      "latitude": 48,
+      "longitude": -108
+    },
+    "capability": {
+      "latitude": 50,
+      "longitude": -109
+    },
+    "geo-a": {
+      "latitude": 10,
+      "longitude": 10,
+      "localizationMethods": [
+        "GEO"
+      ]
+    },
+    "geo-z": {
+      "latitude": 10,
+      "longitude": 10,
+      "localizationMethods": [
+        "GEO"
+      ]
+    },
+    "geo-far": {
+      "latitude": 30,
+      "longitude": 30,
+      "localizationMethods": [
+        "GEO"
+      ]
+    }
+  },
+  "deliveryServices": {
+    "general": {
+      "coverageZoneOnly": false,
+      "routingName": "tr",
+      "domains": [
+        "general.example.invalid"
+      ],
+      "ttls": {},
+      "ip6RoutingEnabled": true,
+      "deepCachingType": "NEVER",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "match-type": "HOST",
+              "regex": ".*\\.general\\.example\\.invalid"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities": [
+        "video"
+      ]
+    },
+    "deep": {
+      "coverageZoneOnly": false,
+      "routingName": "tr",
+      "domains": [
+        "deep.example.invalid"
+      ],
+      "ttls": {},
+      "ip6RoutingEnabled": true,
+      "deepCachingType": "ALWAYS",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "match-type": "HOST",
+              "regex": ".*\\.deep\\.example\\.invalid"
+            }
+          ]
+        }
+      ]
+    },
+    "caps": {
+      "coverageZoneOnly": false,
+      "routingName": "tr",
+      "domains": [
+        "caps.example.invalid"
+      ],
+      "ttls": {},
+      "ip6RoutingEnabled": true,
+      "deepCachingType": "NEVER",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "match-type": "HOST",
+              "regex": "caps.example.invalid"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities": [
+        "video"
+      ],
+      "topology": "lab-topology"
+    },
+    "explicit-caps": {
+      "coverageZoneOnly": false,
+      "routingName": "tr",
+      "domains": [
+        "explicit-caps.example.invalid"
+      ],
+      "ttls": {},
+      "ip6RoutingEnabled": true,
+      "deepCachingType": "NEVER",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "match-type": "HOST",
+              "regex": "explicit-caps.example.invalid"
+            }
+          ]
+        }
+      ],
+      "requiredCapabilities": [
+        "video"
+      ]
+    }
+  },
+  "contentServers": {
+    "outer-cache": {
+      "locationId": "outer",
+      "fqdn": "outer-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.1",
+      "ip6": "2001:db8:ffff::1",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "outer-cache.deep.example.invalid"
+        ],
+        "general": [
+          "outer-cache.general.example.invalid"
+        ]
+      }
+    },
+    "inner-v4": {
+      "locationId": "inner",
+      "fqdn": "inner-v4.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.2",
+      "ip6": "2001:db8:ffff::2",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "inner-v4.deep.example.invalid"
+        ],
+        "general": [
+          "inner-v4.general.example.invalid"
+        ]
+      }
+    },
+    "inner-v6": {
+      "locationId": "inner",
+      "fqdn": "inner-v6.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.3",
+      "ip6": "2001:db8:ffff::3",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "inner-v6.deep.example.invalid"
+        ],
+        "general": [
+          "inner-v6.general.example.invalid"
+        ]
+      }
+    },
+    "inner-down": {
+      "locationId": "inner",
+      "fqdn": "inner-down.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.4",
+      "ip6": "2001:db8:ffff::4",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "inner-down.deep.example.invalid"
+        ],
+        "general": [
+          "inner-down.general.example.invalid"
+        ]
+      }
+    },
+    "inner-no-cap": {
+      "locationId": "inner",
+      "fqdn": "inner-no-cap.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.5",
+      "ip6": "2001:db8:ffff::5",
+      "hashCount": 100,
+      "capabilities": [],
+      "deliveryServices": {
+        "deep": [
+          "inner-no-cap.deep.example.invalid"
+        ],
+        "explicit-caps": [
+          "inner-no-cap.explicit-caps.example.invalid"
+        ]
+      }
+    },
+    "inner-unassigned": {
+      "locationId": "inner",
+      "fqdn": "inner-unassigned.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.6",
+      "ip6": "2001:db8:ffff::6",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {}
+    },
+    "v6-outer-cache": {
+      "locationId": "v6-outer",
+      "fqdn": "v6-outer-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.7",
+      "ip6": "2001:db8:ffff::7",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "v6-outer-cache.deep.example.invalid"
+        ],
+        "general": [
+          "v6-outer-cache.general.example.invalid"
+        ]
+      }
+    },
+    "v6-inner-cache": {
+      "locationId": "v6-inner",
+      "fqdn": "v6-inner-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.8",
+      "ip6": "2001:db8:ffff::8/64",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "v6-inner-cache.deep.example.invalid"
+        ],
+        "general": [
+          "v6-inner-cache.general.example.invalid"
+        ]
+      }
+    },
+    "backup-down-cache": {
+      "locationId": "backup-down",
+      "fqdn": "backup-down-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.9",
+      "ip6": "2001:db8:ffff::9",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "backup-down-cache.deep.example.invalid"
+        ],
+        "general": [
+          "backup-down-cache.general.example.invalid"
+        ]
+      }
+    },
+    "backup-good-cache": {
+      "locationId": "backup-good",
+      "fqdn": "backup-good-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.10",
+      "ip6": "2001:db8:ffff::10",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "backup-good-cache.deep.example.invalid"
+        ],
+        "general": [
+          "backup-good-cache.general.example.invalid"
+        ]
+      }
+    },
+    "deep-cache": {
+      "locationId": "deep-origin",
+      "fqdn": "deep-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.11",
+      "ip6": "2001:db8:ffff::11",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "deep-cache.deep.example.invalid"
+        ],
+        "general": [
+          "deep-cache.general.example.invalid"
+        ]
+      }
+    },
+    "geo-a-cache": {
+      "locationId": "geo-a",
+      "fqdn": "geo-a-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.12",
+      "ip6": "2001:db8:ffff::12",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "geo-a-cache.deep.example.invalid"
+        ],
+        "general": [
+          "geo-a-cache.general.example.invalid"
+        ]
+      }
+    },
+    "geo-z-cache": {
+      "locationId": "geo-z",
+      "fqdn": "geo-z-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.13",
+      "ip6": "2001:db8:ffff::13",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "geo-z-cache.deep.example.invalid"
+        ],
+        "general": [
+          "geo-z-cache.general.example.invalid"
+        ]
+      }
+    },
+    "geo-far-cache": {
+      "locationId": "geo-far",
+      "fqdn": "geo-far-cache.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.14",
+      "ip6": "2001:db8:ffff::14",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {
+        "deep": [
+          "geo-far-cache.deep.example.invalid"
+        ],
+        "general": [
+          "geo-far-cache.general.example.invalid"
+        ]
+      }
+    },
+    "cap-match": {
+      "locationId": "capability",
+      "fqdn": "cap-match.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.15",
+      "ip6": "2001:db8:ffff::15",
+      "hashCount": 100,
+      "capabilities": [
+        "video"
+      ],
+      "deliveryServices": {}
+    },
+    "cap-miss": {
+      "locationId": "capability",
+      "fqdn": "cap-miss.example.invalid",
+      "port": 80,
+      "ip": "192.0.2.16",
+      "ip6": "2001:db8:ffff::16",
+      "hashCount": 100,
+      "capabilities": [],
+      "deliveryServices": {}
+    }
+  },
+  "topologies": {
+    "lab-topology": {
+      "nodes": [
+        "capability"
+      ]
+    }
+  }
+}

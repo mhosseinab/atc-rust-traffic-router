@@ -1,0 +1,84 @@
+{
+  "regular": {
+    "coverageZones": {
+      "outer": {
+        "network": [
+          "192.0.2.0/24"
+        ],
+        "coordinates": {
+          "latitude": 40,
+          "longitude": -100
+        }
+      },
+      "inner": {
+        "network": [
+          "192.0.2.64/26"
+        ],
+        "coordinates": {
+          "latitude": 41,
+          "longitude": -101
+        }
+      },
+      "v6-outer": {
+        "network6": [
+          "2001:db8:1::/48"
+        ],
+        "coordinates": {
+          "latitude": 42,
+          "longitude": -102
+        }
+      },
+      "v6-inner": {
+        "network6": [
+          "2001:db8:1:abcd::/64"
+        ],
+        "coordinates": {
+          "latitude": 43,
+          "longitude": -103
+        }
+      },
+      "primary": {
+        "network": [
+          "198.51.100.0/26"
+        ]
+      },
+      "suppressed": {
+        "network": [
+          "198.51.100.64/26"
+        ]
+      },
+      "capability": {
+        "network": [
+          "198.51.100.128/26"
+        ]
+      }
+    }
+  },
+  "deep": {
+    "deepCoverageZones": {
+      "empty": {
+        "network": [
+          "192.0.2.64/27"
+        ],
+        "caches": []
+      },
+      "present": {
+        "network": [
+          "192.0.2.96/27"
+        ],
+        "coordinates": {
+          "latitude": 48,
+          "longitude": -108
+        },
+        "caches": [
+          "deep-cache"
+        ]
+      },
+      "missing-list": {
+        "network": [
+          "192.0.2.128/27"
+        ]
+      }
+    }
+  }
+}

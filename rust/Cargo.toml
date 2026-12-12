@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+
+[package]
+name = "traffic-router"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+aws-lc-rs = "1.20.0"
+base64 = "0.22.1"
+httparse = "1.10.1"
+maxminddb = "0.31.0"
+md-5 = "0.10.6"
+regex = "1.13.2"
+serde_json = { version = "1.0.157", features = ["float_roundtrip", "preserve_order"] }
+rustls = { version = "0.23.49", default-features = false, features = ["aws_lc_rs", "std", "tls12"] }
+rustix = { version = "1.1.6", features = ["event", "net"] }
+x509-parser = { version = "0.18.1", features = ["verify-aws"] }

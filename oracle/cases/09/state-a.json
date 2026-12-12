@@ -1,0 +1,24 @@
+{
+  "caches": {
+    "edge-cache-000": {
+      "isAvailable": true
+    },
+    "edge-cache-001": {
+      "isAvailable": false
+    }
+  },
+  "deliveryServices": {
+    "dns-test": {
+      "isAvailable": true
+    },
+    "dns-cz-only": {
+      "isAvailable": true
+    },
+    "federation-test": {
+      "isAvailable": true
+    },
+    "dns-geo-miss": {
+      "isAvailable": true
+    }
+  }
+}

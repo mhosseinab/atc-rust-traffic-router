@@ -1,0 +1,3206 @@
+{
+  "cases" : [ {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-4"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-2"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-5"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-1"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-1"
+      } ],
+      "body" : "{\"locations\":[\"http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test", "csd-target-4", "csd-target-2", "csd-target-3", "csd-target-5", "csd-target-1" ],
+      "detail" : null,
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo" ]
+      },
+      "location" : "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo",
+      "reason" : "DEEP_CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "csd-target-4", "csd-target-2", "csd-target-3", "csd-target-5", "csd-target-1" ],
+      "urls" : [ "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo", "http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo", "http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo", "http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo", "http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-1-diversity",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-4"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-2"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-5"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-1"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-1"
+      } ],
+      "body" : "{\"locations\":[\"http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test", "csd-target-3", "csd-target-2", "csd-target-1", "csd-target-5", "csd-target-4" ],
+      "detail" : null,
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo" ]
+      },
+      "location" : "http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo",
+      "reason" : "DEEP_CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "csd-target-3", "csd-target-2", "csd-target-1", "csd-target-5", "csd-target-4" ],
+      "urls" : [ "http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo", "http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo", "http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo", "http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo", "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-1-geographic-order",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering-geo.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/fooitem5=e",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-5"
+      }, {
+        "cache_key" : "/fooitem3=c",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/fooitem4=d",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-4"
+      }, {
+        "cache_key" : "/fooitem1=a",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-1"
+      }, {
+        "cache_key" : "/fooitem1=a",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-1"
+      }, {
+        "cache_key" : "/fooitem2=b",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-2"
+      }, {
+        "cache_key" : "/fooitem2=b",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-2"
+      } ],
+      "body" : "{\"locations\":[\"http://edge-cache-csd-2.csd-target-5.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\",\"http://edge-cache-csd-1.csd-target-3.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\",\"http://edge-cache-csd-3.csd-target-4.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\",\"http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\",\"http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test", "csd-target-5", "csd-target-3", "csd-target-4", "csd-target-1", "csd-target-2" ],
+      "detail" : null,
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "http://edge-cache-csd-2.csd-target-5.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e" ]
+      },
+      "location" : "http://edge-cache-csd-2.csd-target-5.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e",
+      "reason" : "DEEP_CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "csd-target-5", "csd-target-3", "csd-target-4", "csd-target-1", "csd-target-2" ],
+      "urls" : [ "http://edge-cache-csd-2.csd-target-5.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e", "http://edge-cache-csd-1.csd-target-3.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e", "http://edge-cache-csd-3.csd-target-4.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e", "http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e", "http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo/watch?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-1-query-affinity",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo/watch",
+      "query" : "entry=q&item1=a&item2=b&item3=c&item4=d&item5=e",
+      "raw_uri" : "/foo/watch",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/fooitem5=e",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-5"
+      }, {
+        "cache_key" : "/fooitem3=c",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/fooitem4=d",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-4"
+      }, {
+        "cache_key" : "/fooitem2=b",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-2"
+      }, {
+        "cache_key" : "/fooitem2=b",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-2"
+      } ],
+      "body" : "{\"locations\":[\"http://edge-cache-csd-2.csd-target-5.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\",\"http://edge-cache-csd-1.csd-target-3.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\",\"http://edge-cache-csd-3.csd-target-4.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\",\"http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test", "csd-target-5", "csd-target-3", "csd-target-4", "csd-target-2" ],
+      "detail" : null,
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "http://edge-cache-csd-2.csd-target-5.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e" ]
+      },
+      "location" : "http://edge-cache-csd-2.csd-target-5.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e",
+      "reason" : "DEEP_CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "csd-target-5", "csd-target-3", "csd-target-4", "csd-target-2" ],
+      "urls" : [ "http://edge-cache-csd-2.csd-target-5.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e", "http://edge-cache-csd-1.csd-target-3.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e", "http://edge-cache-csd-3.csd-target-4.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e", "http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : false
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-unavailable-target",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo",
+      "query" : "entry=q&item1=a&item2=b&item3=c&item4=d&item5=e",
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig-tls.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ ],
+      "detail" : "DS_TLS_MISMATCH",
+      "entry" : "client-steering-diversity-test",
+      "headers" : { },
+      "location" : null,
+      "reason" : "ERROR",
+      "regional" : null,
+      "route_status" : null,
+      "status" : 503,
+      "targets" : [ ],
+      "urls" : [ ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : false
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-target-tls-precedes-health",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo",
+      "query" : "entry=q&item1=a&item2=b&item3=c&item4=d&item5=e",
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ ],
+      "detail" : null,
+      "entry" : "client-steering-diversity-test",
+      "headers" : { },
+      "location" : null,
+      "reason" : "ERROR",
+      "regional" : null,
+      "route_status" : null,
+      "status" : 503,
+      "targets" : [ ],
+      "urls" : [ ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : false
+        },
+        "csd-target-2" : {
+          "isAvailable" : false
+        },
+        "csd-target-3" : {
+          "isAvailable" : false
+        },
+        "csd-target-4" : {
+          "isAvailable" : false
+        },
+        "csd-target-5" : {
+          "isAvailable" : false
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-all-targets-unavailable",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo",
+      "query" : "entry=q&item1=a&item2=b&item3=c&item4=d&item5=e",
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/fooitem5=e",
+        "candidates" : null,
+        "deep" : true,
+        "reason" : "GEO",
+        "service" : "csd-target-5"
+      }, {
+        "cache_key" : "/fooitem3=c",
+        "candidates" : null,
+        "deep" : true,
+        "reason" : "GEO",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/fooitem4=d",
+        "candidates" : null,
+        "deep" : true,
+        "reason" : "GEO",
+        "service" : "csd-target-4"
+      }, {
+        "cache_key" : "/fooitem1=a",
+        "candidates" : null,
+        "deep" : true,
+        "reason" : "GEO",
+        "service" : "csd-target-1"
+      }, {
+        "cache_key" : "/fooitem2=b",
+        "candidates" : null,
+        "deep" : true,
+        "reason" : "GEO",
+        "service" : "csd-target-2"
+      } ],
+      "body" : "{\"locations\":[\"http://client-steering-diversity-test.overflowcdn.net/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test" ],
+      "detail" : "GEO_NO_CACHE_FOUND",
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "http://client-steering-diversity-test.overflowcdn.net/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e" ]
+      },
+      "location" : "http://client-steering-diversity-test.overflowcdn.net/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e",
+      "reason" : "DS_REDIRECT",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://client-steering-diversity-test.overflowcdn.net/foo?entry=q&item1=a&item2=b&item3=c&item4=d&item5=e" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : false
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : false
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : false
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-no-caches-entry-bypass",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo",
+      "query" : "entry=q&item1=a&item2=b&item3=c&item4=d&item5=e",
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "policy-anonymous"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "policy-anonymous" ],
+      "detail" : null,
+      "entry" : "policy-anonymous",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo" ]
+      },
+      "location" : "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo",
+      "reason" : "CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-anonymous-disabled",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "cdn.policy-anonymous.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "policy-anonymous"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "policy-anonymous" ],
+      "detail" : null,
+      "entry" : "policy-anonymous",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo" ]
+      },
+      "location" : "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo",
+      "reason" : "CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-anonymous-whitelist-v4",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous_ip.json",
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.30.5",
+      "host" : "cdn.policy-anonymous.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "policy-anonymous"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "policy-anonymous" ],
+      "detail" : null,
+      "entry" : "policy-anonymous",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo" ]
+      },
+      "location" : "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo",
+      "reason" : "CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-anonymous-whitelist-v6",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous_ip.json",
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "2001:550:90a::42",
+      "host" : "cdn.policy-anonymous.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 1,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "policy-anonymous"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "policy-anonymous" ],
+      "detail" : null,
+      "entry" : "policy-anonymous",
+      "headers" : {
+        "Location" : [ "http://youvebeenblocked.com" ]
+      },
+      "location" : "http://youvebeenblocked.com",
+      "reason" : "ANON_BLOCK",
+      "regional" : null,
+      "route_status" : 403,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://youvebeenblocked.com" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-anonymous-block",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous_ip.json",
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "cdn.policy-anonymous.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "policy-anonymous"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "policy-anonymous" ],
+      "detail" : null,
+      "entry" : "policy-anonymous",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo" ]
+      },
+      "location" : "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo",
+      "reason" : "CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://edge-cache-csd-1.policy-anonymous.thecdn.example.com:8090/foo" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-anonymous-provider-unavailable",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : "anonymous_ip.json",
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "cdn.policy-anonymous.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 1,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "policy-anonymous"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "policy-anonymous" ],
+      "detail" : null,
+      "entry" : "policy-anonymous",
+      "headers" : {
+        "Location" : [ "http://youvebeenblocked.com" ]
+      },
+      "location" : "http://youvebeenblocked.com",
+      "reason" : "ANON_BLOCK",
+      "regional" : null,
+      "route_status" : 403,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://youvebeenblocked.com" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-anonymous-whitelist-removed",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous_ip_no_whitelist.json",
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.30.5",
+      "host" : "cdn.policy-anonymous.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 1,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "policy-anonymous"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "policy-anonymous" ],
+      "detail" : null,
+      "entry" : "policy-anonymous",
+      "headers" : { },
+      "location" : null,
+      "reason" : "ANON_BLOCK",
+      "regional" : null,
+      "route_status" : 403,
+      "status" : 403,
+      "targets" : [ ],
+      "urls" : [ ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-anonymous-forbidden",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous-no-redirect.json",
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.0.2.9",
+      "host" : "cdn.policy-anonymous.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/live2",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "ds-geoblock-include"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "ds-geoblock-include" ],
+      "detail" : "REGIONAL_GEO_ALTERNATE_WITH_CACHE",
+      "entry" : "ds-geoblock-include",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.ds-geoblock-include.thecdn.example.com:8090/path/redirect_T2" ]
+      },
+      "location" : "http://edge-cache-csd-1.ds-geoblock-include.thecdn.example.com:8090/path/redirect_T2",
+      "reason" : "RGALT",
+      "regional" : "ALTERNATE_WITH_CACHE",
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://edge-cache-csd-1.ds-geoblock-include.thecdn.example.com:8090/path/redirect_T2" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-regional-relative",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous-no-redirect.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : "N6G5B1"
+      },
+      "host" : "cdn.ds-geoblock-include.thecdn.example.com",
+      "path" : "/live2",
+      "query" : null,
+      "raw_uri" : "/live2",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/live2",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "ds-geoblock-include"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "ds-geoblock-include" ],
+      "detail" : null,
+      "entry" : "ds-geoblock-include",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.ds-geoblock-include.thecdn.example.com:8090/live2" ]
+      },
+      "location" : "http://edge-cache-csd-1.ds-geoblock-include.thecdn.example.com:8090/live2",
+      "reason" : "CZ",
+      "regional" : "ALLOWED",
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://edge-cache-csd-1.ds-geoblock-include.thecdn.example.com:8090/live2" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-regional-allowed",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous-no-redirect.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : "V5G4X2"
+      },
+      "host" : "cdn.ds-geoblock-include.thecdn.example.com",
+      "path" : "/live2",
+      "query" : null,
+      "raw_uri" : "/live2",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/httpsredirect",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "ds-geoblock-redirect-https"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "ds-geoblock-redirect-https" ],
+      "detail" : "REGIONAL_GEO_ALTERNATE_WITHOUT_CACHE",
+      "entry" : "ds-geoblock-redirect-https",
+      "headers" : {
+        "Location" : [ "https://example.com/redirect_https" ]
+      },
+      "location" : "https://example.com/redirect_https",
+      "reason" : "RGALT",
+      "regional" : "ALTERNATE_WITHOUT_CACHE",
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "https://example.com/redirect_https" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-regional-external",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous-no-redirect.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : "V5G4X2"
+      },
+      "host" : "cdn.ds-geoblock-redirect-https.thecdn.example.com",
+      "path" : "/httpsredirect",
+      "query" : null,
+      "raw_uri" : "/httpsredirect",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/live1",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "ds-geoblock-exclude"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "ds-geoblock-exclude" ],
+      "detail" : null,
+      "entry" : "ds-geoblock-exclude",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.ds-geoblock-exclude.thecdn.example.com:8090/live1" ]
+      },
+      "location" : "http://edge-cache-csd-1.ds-geoblock-exclude.thecdn.example.com:8090/live1",
+      "reason" : "CZ",
+      "regional" : "ALLOWED",
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://edge-cache-csd-1.ds-geoblock-exclude.thecdn.example.com:8090/live1" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-regional-coordinate-hit",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous-no-redirect.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : ""
+      },
+      "host" : "cdn.ds-geoblock-exclude.thecdn.example.com",
+      "path" : "/live1",
+      "query" : null,
+      "raw_uri" : "/live1",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/live1",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "ds-geoblock-exclude"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "ds-geoblock-exclude" ],
+      "detail" : "REGIONAL_GEO_ALTERNATE_WITHOUT_CACHE",
+      "entry" : "ds-geoblock-exclude",
+      "headers" : {
+        "Location" : [ "http://example.com/redirect_T1" ]
+      },
+      "location" : "http://example.com/redirect_T1",
+      "reason" : "RGALT",
+      "regional" : "ALTERNATE_WITHOUT_CACHE",
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "http://example.com/redirect_T1" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-regional-coordinate-miss",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous-no-redirect.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 15.0,
+        "longitude" : 55.5,
+        "postal_code" : ""
+      },
+      "host" : "cdn.ds-geoblock-exclude.thecdn.example.com",
+      "path" : "/live1",
+      "query" : null,
+      "raw_uri" : "/live1",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/missing",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "ds-geoblock-include"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "ds-geoblock-include" ],
+      "detail" : "REGIONAL_GEO_NO_RULE",
+      "entry" : "ds-geoblock-include",
+      "headers" : { },
+      "location" : null,
+      "reason" : "RGDENY",
+      "regional" : "DENIED",
+      "route_status" : 520,
+      "status" : 520,
+      "targets" : [ ],
+      "urls" : [ ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-regional-no-rule",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous-no-redirect.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : ""
+      },
+      "host" : "cdn.ds-geoblock-include.thecdn.example.com",
+      "path" : "/missing",
+      "query" : null,
+      "raw_uri" : "/missing",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-4"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-2"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-5"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-1"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-1"
+      } ],
+      "body" : "{\"locations\":[\"http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo\",\"http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test", "csd-target-4", "csd-target-2", "csd-target-3", "csd-target-5", "csd-target-1" ],
+      "detail" : null,
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo" ]
+      },
+      "location" : "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo",
+      "reason" : "DEEP_CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "csd-target-4", "csd-target-2", "csd-target-3", "csd-target-5", "csd-target-1" ],
+      "urls" : [ "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo", "http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo", "http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo", "http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo", "http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-multi-target-policy-skipped",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous-no-redirect.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : ""
+      },
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo",
+      "query" : null,
+      "raw_uri" : "/foo",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig-regional.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-4"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-2"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-5"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-1"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-1"
+      } ],
+      "body" : "{\"locations\":[\"http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo/relative\",\"http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo/relative\",\"http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo/relative\",\"http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo/relative\",\"http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo/relative\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test", "csd-target-4", "csd-target-2", "csd-target-3", "csd-target-5", "csd-target-1" ],
+      "detail" : "REGIONAL_GEO_NO_RULE",
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo/relative" ]
+      },
+      "location" : "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo/relative",
+      "reason" : "DEEP_CZ",
+      "regional" : "DENIED",
+      "route_status" : 520,
+      "status" : 302,
+      "targets" : [ "csd-target-4", "csd-target-2", "csd-target-3", "csd-target-5", "csd-target-1" ],
+      "urls" : [ "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo/relative", "http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo/relative", "http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo/relative", "http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo/relative", "http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo/relative" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-multi-regional-relative",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous_ip.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : "N6G5B1"
+      },
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo/relative",
+      "query" : null,
+      "raw_uri" : "/foo/relative",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig-regional.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ ],
+      "body" : "{\"locations\":[\"https://restriction.example.test/blocked\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test" ],
+      "detail" : "REGIONAL_GEO_ALTERNATE_WITHOUT_CACHE",
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "https://restriction.example.test/blocked" ]
+      },
+      "location" : "https://restriction.example.test/blocked",
+      "reason" : "RGALT",
+      "regional" : "ALTERNATE_WITHOUT_CACHE",
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ ],
+      "urls" : [ "https://restriction.example.test/blocked" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-multi-regional-external",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous_ip.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : "N6G5B1"
+      },
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo/external",
+      "query" : null,
+      "raw_uri" : "/foo/external",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig-regional.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-4"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-2"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-3"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "csd-target-5"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2" ],
+        "deep" : true,
+        "reason" : "DEEP_CZ",
+        "service" : "csd-target-1"
+      }, {
+        "cache_key" : "/foo",
+        "candidates" : [ "edge-cache-csd-1", "edge-cache-csd-2", "edge-cache-csd-3" ],
+        "deep" : false,
+        "reason" : "CZ",
+        "service" : "csd-target-1"
+      } ],
+      "body" : "{\"locations\":[\"http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo/relative\",\"http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo/relative\",\"http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo/relative\",\"http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo/relative\",\"http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo/relative\"]}\n",
+      "config_generation" : 1465084800,
+      "content_type" : "application/json",
+      "delivery_service_chain" : [ "client-steering-diversity-test", "csd-target-4", "csd-target-2", "csd-target-3", "csd-target-5", "csd-target-1" ],
+      "detail" : null,
+      "entry" : "client-steering-diversity-test",
+      "headers" : {
+        "Content-Type" : [ "application/json" ],
+        "Location" : [ "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo/relative" ]
+      },
+      "location" : "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo/relative",
+      "reason" : "DEEP_CZ",
+      "regional" : "ALLOWED",
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "csd-target-4", "csd-target-2", "csd-target-3", "csd-target-5", "csd-target-1" ],
+      "urls" : [ "http://edge-cache-csd-1.csd-target-4.thecdn.example.com:8090/foo/relative", "http://edge-cache-csd-2.csd-target-2.thecdn.example.com:8090/foo/relative", "http://edge-cache-csd-3.csd-target-3.thecdn.example.com:8090/foo/relative", "http://edge-cache-csd-1.csd-target-5.thecdn.example.com:8090/foo/relative", "http://edge-cache-csd-1.csd-target-1.thecdn.example.com:8090/foo/relative" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-2-multi-regional-allowed",
+    "policy" : {
+      "anonymous_classification" : {
+        "anonymous_vpn" : true
+      },
+      "anonymous_enabled" : true,
+      "anonymous_provider_ready" : true,
+      "anonymous_rules" : "anonymous_ip.json",
+      "regional_rules" : "regional.json"
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "geolocation" : {
+        "country_code" : "CA",
+        "latitude" : 10.0,
+        "longitude" : 55.5,
+        "postal_code" : "V5G4X2"
+      },
+      "host" : "cdn.client-steering-diversity-test.thecdn.example.com",
+      "path" : "/foo/relative",
+      "query" : null,
+      "raw_uri" : "/foo/relative",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/update-4",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "steering-target-2"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "steering-target-2" ],
+      "detail" : null,
+      "entry" : "steering-test-1",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.steering-target-2.thecdn.example.com:8090/update-4" ]
+      },
+      "location" : "http://edge-cache-csd-1.steering-target-2.thecdn.example.com:8090/update-4",
+      "reason" : "CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "steering-target-2" ],
+      "urls" : [ "http://edge-cache-csd-1.steering-target-2.thecdn.example.com:8090/update-4" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-3-steering-before",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.steering-test-1.thecdn.example.com",
+      "path" : "/update-4",
+      "query" : null,
+      "raw_uri" : "/update-4",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/a/force-to-target-1/b",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "steering-target-1"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "steering-target-1" ],
+      "detail" : null,
+      "entry" : "steering-test-1",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.steering-target-1.thecdn.example.com:8090/a/force-to-target-1/b" ]
+      },
+      "location" : "http://edge-cache-csd-1.steering-target-1.thecdn.example.com:8090/a/force-to-target-1/b",
+      "reason" : "CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "steering-target-1" ],
+      "urls" : [ "http://edge-cache-csd-1.steering-target-1.thecdn.example.com:8090/a/force-to-target-1/b" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-3-steering-path-filter",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.steering-test-1.thecdn.example.com",
+      "path" : "/a/force-to-target-1/b",
+      "query" : null,
+      "raw_uri" : "/a/force-to-target-1/b",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/update-4",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "steering-target-2"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "steering-target-2" ],
+      "detail" : null,
+      "entry" : "steering-test-1",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.steering-target-2.thecdn.example.com:8090/update-4" ]
+      },
+      "location" : "http://edge-cache-csd-1.steering-target-2.thecdn.example.com:8090/update-4",
+      "reason" : "CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "steering-target-2" ],
+      "urls" : [ "http://edge-cache-csd-1.steering-target-2.thecdn.example.com:8090/update-4" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-3-steering-after-interruption",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.steering-test-1.thecdn.example.com",
+      "path" : "/update-4",
+      "query" : null,
+      "raw_uri" : "/update-4",
+      "secure" : false
+    },
+    "steering" : "steering.json",
+    "steering_generation" : 1
+  }, {
+    "config" : "crconfig.json",
+    "expected" : {
+      "anonymous_lookups" : 0,
+      "attempts" : [ {
+        "cache_key" : "/update-4",
+        "candidates" : [ "edge-cache-csd-1" ],
+        "deep" : true,
+        "reason" : "CZ",
+        "service" : "steering-target-1"
+      } ],
+      "body" : "",
+      "config_generation" : 1465084800,
+      "content_type" : null,
+      "delivery_service_chain" : [ "steering-target-1" ],
+      "detail" : null,
+      "entry" : "steering-test-1",
+      "headers" : {
+        "Location" : [ "http://edge-cache-csd-1.steering-target-1.thecdn.example.com:8090/update-4" ]
+      },
+      "location" : "http://edge-cache-csd-1.steering-target-1.thecdn.example.com:8090/update-4",
+      "reason" : "CZ",
+      "regional" : null,
+      "route_status" : 0,
+      "status" : 302,
+      "targets" : [ "steering-target-1" ],
+      "urls" : [ "http://edge-cache-csd-1.steering-target-1.thecdn.example.com:8090/update-4" ]
+    },
+    "health" : {
+      "caches" : {
+        "edge-cache-csd-1" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-2" : {
+          "isAvailable" : true
+        },
+        "edge-cache-csd-3" : {
+          "isAvailable" : true
+        }
+      },
+      "deliveryServices" : {
+        "client-steering-diversity-test" : {
+          "isAvailable" : true
+        },
+        "csd-target-1" : {
+          "isAvailable" : true
+        },
+        "csd-target-2" : {
+          "isAvailable" : true
+        },
+        "csd-target-3" : {
+          "isAvailable" : true
+        },
+        "csd-target-4" : {
+          "isAvailable" : true
+        },
+        "csd-target-5" : {
+          "isAvailable" : true
+        },
+        "steering-test-1" : {
+          "isAvailable" : true
+        },
+        "steering-target-2" : {
+          "isAvailable" : true
+        },
+        "steering-target-1" : {
+          "isAvailable" : true
+        },
+        "policy-anonymous" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-exclude" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-include" : {
+          "isAvailable" : true
+        },
+        "ds-geoblock-redirect-https" : {
+          "isAvailable" : true
+        }
+      }
+    },
+    "id" : "07-3-steering-after-replacement",
+    "policy" : {
+      "anonymous_classification" : null,
+      "anonymous_enabled" : false,
+      "anonymous_provider_ready" : false,
+      "anonymous_rules" : null,
+      "regional_rules" : null
+    },
+    "request" : {
+      "client_ip" : "192.168.42.10",
+      "host" : "cdn.steering-test-1.thecdn.example.com",
+      "path" : "/update-4",
+      "query" : null,
+      "raw_uri" : "/update-4",
+      "secure" : false
+    },
+    "steering" : "steering2.json",
+    "steering_generation" : 2
+  } ],
+  "federation" : [ {
+    "alias" : "foo.kabletown.net.",
+    "client" : "12.34.10.1",
+    "service" : "federation-test",
+    "stage" : "accepted",
+    "ttl" : 30
+  }, {
+    "alias" : null,
+    "client" : "12.34.10.2",
+    "service" : "federation-test",
+    "stage" : "accepted",
+    "ttl" : null
+  }, {
+    "alias" : "foo.kabletown.net.",
+    "client" : "2001:dead:beef:164::2",
+    "service" : "federation-test",
+    "stage" : "accepted",
+    "ttl" : 30
+  }, {
+    "alias" : null,
+    "client" : "2001:dead:beef:164::3",
+    "service" : "federation-test",
+    "stage" : "accepted",
+    "ttl" : null
+  }, {
+    "alias" : null,
+    "client" : "12.34.10.1",
+    "service" : "other-ds",
+    "stage" : "accepted",
+    "ttl" : null
+  }, {
+    "alias" : "foo.kabletown.net.",
+    "client" : "12.34.10.1",
+    "service" : "federation-test",
+    "stage" : "interrupted",
+    "ttl" : 30
+  } ],
+  "java_commit" : "8fcb7f61523653d7c7c58b39b158bbd7e631ebe4",
+  "java_runtime" : "11.0.33.1+1",
+  "updates" : [ {
+    "accepted_feed" : "steering.json",
+    "accepted_generation" : 1,
+    "has_diversity_entry" : true,
+    "stage" : "accepted",
+    "use_data" : true,
+    "verified" : true,
+    "weights" : [ 1000, 9000 ]
+  }, {
+    "accepted_feed" : "steering.json",
+    "accepted_generation" : 1,
+    "has_diversity_entry" : true,
+    "stage" : "interrupted",
+    "use_data" : true,
+    "verified" : false,
+    "weights" : [ 1000, 9000 ]
+  }, {
+    "accepted_feed" : "steering2.json",
+    "accepted_generation" : 2,
+    "has_diversity_entry" : false,
+    "stage" : "complete",
+    "use_data" : true,
+    "verified" : true,
+    "weights" : [ 2000, 8000 ]
+  } ]
+}

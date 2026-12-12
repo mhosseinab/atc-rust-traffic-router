@@ -1,0 +1,45 @@
+{
+  "java_commit": "8fcb7f61523653d7c7c58b39b158bbd7e631ebe4",
+  "oracle": "Apache Traffic Control Traffic Router",
+  "toolchain": {
+    "java": "Temurin 11.0.33.1+1",
+    "maven": "3.9.11",
+    "tomcat": "9.0.91",
+    "tomcat_native": "1.3.1",
+    "apr": "1.7.6",
+    "rpm": "6.0.1",
+    "rpm_target": "el8 linux",
+    "maven_profile": "rpm-build (Linux activation)"
+  },
+  "runtime": {
+    "bind": "127.0.0.1",
+    "charset": "UTF-8",
+    "locale": "en_US",
+    "timezone": "UTC",
+    "resolver": "numeric loopback fixture endpoints",
+    "clock": "wall clock, raw timestamp recorded"
+  },
+  "upstream_fixture_sha256": {
+    "publish/CrConfig.json": "5a6c169e2144adcc6ce9f24e206234eeb3585eb79b6de89dd8e318a664982e84",
+    "publish/CrStates": "f185e9ccb55390bd27282730233b4c3570f1f8f85f670ace3035ed1d166ec603",
+    "czf.json": "bfab26e1327354f016baf03a2a434b214e07ab7c5ff07755814df0dc236b5c2f",
+    "dczmap.json": "e2305dd52128c1ff07f88ca590f11f8fce504ac53049e479cb4461503d5fe420",
+    "geo/GeoLite2-City.mmdb.gz": "96b6d274010c40807abbbf9c49be3da56802d63a74dddd7fcfcd38392b85713b",
+    "api/5.0/steering": "017d29cd8c76a0dfd1f9c46b803f51b0bfe559e972a050fb14f54c201e73d484",
+    "api/5.0/federations/all": "e06b3024230c17424b0075ef315f889b7664cfb0ca65e09a8dd3332b2d1cf52c"
+  },
+  "cases": {
+    "01-1": "cases/S1/affinity.jsonl",
+    "01-2": "disposable CrConfig checksum rejection",
+    "01-3": "cases/S1/cold.jsonl"
+  },
+  "java_sources": [
+    "ConfigHandler.processConfig",
+    "TrafficRouterManager.setState",
+    "TrafficRouter.selectCaches",
+    "TrafficRouter.buildPatternBasedHashString",
+    "ConsistentHasher.selectHashables",
+    "MD5HashFunction.hash",
+    "RouterFilter.setSingleResponse"
+  ]
+}

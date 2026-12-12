@@ -1,0 +1,98 @@
+{
+  "caches": {
+    "outer-cache": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "inner-v4": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": false
+    },
+    "inner-v6": {
+      "isAvailable": true,
+      "ipv4Available": false,
+      "ipv6Available": true
+    },
+    "inner-down": {
+      "isAvailable": false,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "inner-no-cap": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "inner-unassigned": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "v6-outer-cache": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "v6-inner-cache": {
+      "isAvailable": true,
+      "ipv4Available": false,
+      "ipv6Available": true
+    },
+    "backup-down-cache": {
+      "isAvailable": false,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "backup-good-cache": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "deep-cache": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "geo-a-cache": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "geo-z-cache": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "geo-far-cache": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "cap-match": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    },
+    "cap-miss": {
+      "isAvailable": true,
+      "ipv4Available": true,
+      "ipv6Available": true
+    }
+  },
+  "deliveryServices": {
+    "general": {
+      "isAvailable": true
+    },
+    "deep": {
+      "isAvailable": true
+    },
+    "caps": {
+      "isAvailable": true
+    },
+    "explicit-caps": {
+      "isAvailable": true
+    }
+  }
+}

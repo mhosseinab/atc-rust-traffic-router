@@ -1,0 +1,5 @@
+# Local reference checkout, test output and build artifacts
+/reference/
+/oracle/.lab/
+/rust/target/
+__pycache__/

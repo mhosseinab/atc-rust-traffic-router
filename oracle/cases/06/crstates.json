@@ -1,0 +1,15 @@
+{
+  "caches": {
+    "edge-cache-001": {
+      "isAvailable": true
+    },
+    "edge-cache-002": {
+      "isAvailable": true
+    }
+  },
+  "deliveryServices": {
+    "http-only-test": {
+      "isAvailable": true
+    }
+  }
+}

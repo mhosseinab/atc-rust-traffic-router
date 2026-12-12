@@ -1,0 +1,2679 @@
+{
+  "cases": [
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "available": true,
+        "capabilities": [],
+        "deliveryServices": [
+          {
+            "deliveryServiceId": "http-only-test",
+            "fqdn": "edge-cache-001.http-only-test.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "wire-malformed",
+            "fqdn": "edge-cache-001.wire-malformed.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "wire-denied",
+            "fqdn": "edge-cache-001.wire-denied.thecdn.example.com"
+          }
+        ],
+        "fqdn": "edge-cache-001.thecdn.example.com",
+        "geolocation": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "defaultLocation": false,
+          "latitude": 40.1178,
+          "longitude": -107.48025,
+          "postalCode": null,
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "latitude": "40.1178",
+            "longitude": "-107.48025",
+            "postalCode": null
+          }
+        },
+        "hashValues": {
+          "count": 1000,
+          "sha256_be_f64": "e5015a07726b61f01d4070881d322d2cbd6e92b65ef54860d1a854c1504c3d65"
+        },
+        "httpsPort": 443,
+        "id": "edge-cache-001",
+        "ip4": "12.34.0.101",
+        "ip6": "2001:dead:beef:0:c:0:0:11",
+        "order": 0,
+        "port": 8090
+      },
+      "case": "hash-coverage",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 0,
+      "method": "GET",
+      "path": "/crs/consistenthash/cache/coveragezone",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "ip",
+        "requestPath"
+      ],
+      "status": 200,
+      "target": "/crs/consistenthash/cache/coveragezone?deliveryServiceId=http-only-test&ip={fixtureIpv4}&requestPath=%2Fstuff"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "available": true,
+        "capabilities": [],
+        "deliveryServices": [
+          {
+            "deliveryServiceId": "csd-target-2",
+            "fqdn": "edge-cache-csd-2.csd-target-2.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "csd-target-1",
+            "fqdn": "edge-cache-csd-2.csd-target-1.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "csd-target-5",
+            "fqdn": "edge-cache-csd-2.csd-target-5.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "csd-target-4",
+            "fqdn": "edge-cache-csd-2.csd-target-4.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "csd-target-3",
+            "fqdn": "edge-cache-csd-2.csd-target-3.thecdn.example.com"
+          }
+        ],
+        "fqdn": "edge-cache-csd-2.thecdn.example.com",
+        "geolocation": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "defaultLocation": false,
+          "latitude": 37.0,
+          "longitude": -87.0,
+          "postalCode": null,
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "latitude": "37.0",
+            "longitude": "-87.0",
+            "postalCode": null
+          }
+        },
+        "hashValues": {
+          "count": 1000,
+          "sha256_be_f64": "bacfa314640a1c5d7d0cd3fe206267755858ecd21ffde5d220096d0ae1a89994"
+        },
+        "httpsPort": 443,
+        "id": "edge-cache-csd-2",
+        "ip4": "12.34.8.202",
+        "ip6": "2001:dead:beef:8:c:0:0:82",
+        "order": 0,
+        "port": 8090
+      },
+      "case": "hash-deep",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 1,
+      "method": "GET",
+      "path": "/crs/consistenthash/cache/deep/coveragezone",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "ip",
+        "requestPath"
+      ],
+      "status": 200,
+      "target": "/crs/consistenthash/cache/deep/coveragezone?deliveryServiceId=csd-target-1&ip={fixtureDeepIpv4}&requestPath=%2Fstuff"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "available": true,
+        "capabilities": [],
+        "deliveryServices": [
+          {
+            "deliveryServiceId": "http-only-test",
+            "fqdn": "edge-cache-001.http-only-test.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "wire-malformed",
+            "fqdn": "edge-cache-001.wire-malformed.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "wire-denied",
+            "fqdn": "edge-cache-001.wire-denied.thecdn.example.com"
+          }
+        ],
+        "fqdn": "edge-cache-001.thecdn.example.com",
+        "geolocation": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "defaultLocation": false,
+          "latitude": 40.1178,
+          "longitude": -107.48025,
+          "postalCode": null,
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "latitude": "40.1178",
+            "longitude": "-107.48025",
+            "postalCode": null
+          }
+        },
+        "hashValues": {
+          "count": 1000,
+          "sha256_be_f64": "e5015a07726b61f01d4070881d322d2cbd6e92b65ef54860d1a854c1504c3d65"
+        },
+        "httpsPort": 443,
+        "id": "edge-cache-001",
+        "ip4": "12.34.0.101",
+        "ip6": "2001:dead:beef:0:c:0:0:11",
+        "order": 0,
+        "port": 8090
+      },
+      "case": "hash-geography",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 2,
+      "method": "GET",
+      "path": "/crs/consistenthash/cache/geolocation",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "ip",
+        "requestPath"
+      ],
+      "status": 200,
+      "target": "/crs/consistenthash/cache/geolocation?deliveryServiceId=http-only-test&ip={fixtureIpv4}&requestPath=%2Fstuff"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "acceptHttp": true,
+        "anonymousIpEnabled": false,
+        "available": true,
+        "consistentHashQueryParams": [],
+        "consistentHashRegex": "",
+        "coverageZoneOnly": true,
+        "deepCache": "NEVER",
+        "dispersion": {
+          "limit": 1,
+          "shuffled": true
+        },
+        "dns": false,
+        "ecsEnabled": false,
+        "geoRedirectFile": null,
+        "geoRedirectUrl": null,
+        "geoRedirectUrlType": "INVALID_URL",
+        "geolocationProvider": "maxmindGeolocationService",
+        "id": "http-only-test",
+        "ip6RoutingEnabled": true,
+        "locationLimit": 0,
+        "maxDnsIps": 0,
+        "missLocation": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "defaultLocation": false,
+          "latitude": 41.881944,
+          "longitude": -87.627778,
+          "postalCode": null,
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "latitude": "41.881944",
+            "longitude": "-87.627778",
+            "postalCode": null
+          }
+        },
+        "regionalGeoEnabled": false,
+        "requestHeaders": [],
+        "responseHeaders": {
+          "X-Wire-Lab": "first",
+          "x-wire-lab": "second"
+        },
+        "routingName": "tr",
+        "sslEnabled": false,
+        "sslReady": false,
+        "topology": null
+      },
+      "case": "hash-delivery-service",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 3,
+      "method": "GET",
+      "path": "/crs/consistenthash/deliveryservice",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "requestPath"
+      ],
+      "status": 200,
+      "target": "/crs/consistenthash/deliveryservice?deliveryServiceId=http-only-test&requestPath=%2Fstuff"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "consistentHashRegex": "(/a)/(.*)",
+        "requestPath": "/a/foo",
+        "resultingPathToConsistentHash": "/afoo"
+      },
+      "case": "hash-regex",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 4,
+      "method": "GET",
+      "path": "/crs/consistenthash/patternbased/regex",
+      "request_query_keys": [
+        "regex",
+        "requestPath"
+      ],
+      "status": 200,
+      "target": "/crs/consistenthash/patternbased/regex?regex=%28%2Fa%29%2F%28.%2A%29&requestPath=%2Fa%2Ffoo"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "deliveryServiceId": "http-only-test",
+        "requestPath": "/stuff",
+        "resultingPathToConsistentHash": "/stuff"
+      },
+      "case": "hash-service-regex",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 5,
+      "method": "GET",
+      "path": "/crs/consistenthash/patternbased/deliveryservice",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "requestPath"
+      ],
+      "status": 200,
+      "target": "/crs/consistenthash/patternbased/deliveryservice?deliveryServiceId=http-only-test&requestPath=%2Fstuff"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "available": true,
+        "capabilities": [],
+        "deliveryServices": [
+          {
+            "deliveryServiceId": "csd-target-2",
+            "fqdn": "edge-cache-csd-1.csd-target-2.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "csd-target-1",
+            "fqdn": "edge-cache-csd-1.csd-target-1.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "ds-geoblock-include",
+            "fqdn": "edge-cache-csd-1.ds-geoblock-include.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "ds-geoblock-redirect-https",
+            "fqdn": "edge-cache-csd-1.ds-geoblock-redirect-https.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "policy-anonymous",
+            "fqdn": "edge-cache-csd-1.policy-anonymous.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "csd-target-5",
+            "fqdn": "edge-cache-csd-1.csd-target-5.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "steering-target-2",
+            "fqdn": "edge-cache-csd-1.steering-target-2.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "csd-target-4",
+            "fqdn": "edge-cache-csd-1.csd-target-4.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "ds-geoblock-exclude",
+            "fqdn": "edge-cache-csd-1.ds-geoblock-exclude.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "steering-target-1",
+            "fqdn": "edge-cache-csd-1.steering-target-1.thecdn.example.com"
+          },
+          {
+            "deliveryServiceId": "csd-target-3",
+            "fqdn": "edge-cache-csd-1.csd-target-3.thecdn.example.com"
+          }
+        ],
+        "fqdn": "edge-cache-csd-1.thecdn.example.com",
+        "geolocation": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "defaultLocation": false,
+          "latitude": 37.0,
+          "longitude": -87.0,
+          "postalCode": null,
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "latitude": "37.0",
+            "longitude": "-87.0",
+            "postalCode": null
+          }
+        },
+        "hashValues": {
+          "count": 1000,
+          "sha256_be_f64": "2de798bd13a2533160e8fc2d8ca48ca9d6dd0987d359aa3cb1175e8b31b68929"
+        },
+        "httpsPort": 443,
+        "id": "edge-cache-csd-1",
+        "ip4": "12.34.8.201",
+        "ip6": "2001:dead:beef:8:c:0:0:81",
+        "order": 0,
+        "port": 8090
+      },
+      "case": "hash-steering",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 6,
+      "method": "GET",
+      "path": "/crs/consistenthash/cache/coveragezone/steering",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "ip",
+        "requestPath"
+      ],
+      "status": 200,
+      "target": "/crs/consistenthash/cache/coveragezone/steering?deliveryServiceId=steering-test-1&ip={fixtureDeepIpv4}&requestPath=%2Fstuff"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "backupCacheGroups": null,
+        "caches": [
+          {
+            "available": true,
+            "capabilities": [],
+            "deliveryServices": [
+              {
+                "deliveryServiceId": "http-only-test",
+                "fqdn": "edge-cache-001.http-only-test.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "wire-malformed",
+                "fqdn": "edge-cache-001.wire-malformed.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "wire-denied",
+                "fqdn": "edge-cache-001.wire-denied.thecdn.example.com"
+              }
+            ],
+            "fqdn": "edge-cache-001.thecdn.example.com",
+            "geolocation": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "defaultLocation": false,
+              "latitude": 40.1178,
+              "longitude": -107.48025,
+              "postalCode": null,
+              "properties": {
+                "city": null,
+                "countryCode": null,
+                "countryName": null,
+                "latitude": "40.1178",
+                "longitude": "-107.48025",
+                "postalCode": null
+              }
+            },
+            "hashValues": {
+              "count": 1000,
+              "sha256_be_f64": "e5015a07726b61f01d4070881d322d2cbd6e92b65ef54860d1a854c1504c3d65"
+            },
+            "httpsPort": 443,
+            "id": "edge-cache-001",
+            "ip4": "12.34.0.101",
+            "ip6": "2001:dead:beef:0:c:0:0:11",
+            "order": 0,
+            "port": 8090
+          },
+          {
+            "available": true,
+            "capabilities": [],
+            "deliveryServices": [],
+            "fqdn": "edge-cache-002.thecdn.example.com",
+            "geolocation": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "defaultLocation": false,
+              "latitude": 40.1178,
+              "longitude": -107.48025,
+              "postalCode": null,
+              "properties": {
+                "city": null,
+                "countryCode": null,
+                "countryName": null,
+                "latitude": "40.1178",
+                "longitude": "-107.48025",
+                "postalCode": null
+              }
+            },
+            "hashValues": {
+              "count": 1000,
+              "sha256_be_f64": "877c0727433f7accfc6ed24104941c92e5a536af20989ab01a3e35948deb16a1"
+            },
+            "httpsPort": 443,
+            "id": "edge-cache-002",
+            "ip4": "12.34.0.102",
+            "ip6": "2001:dead:beef:0:c:0:0:12",
+            "order": 0,
+            "port": 8090
+          },
+          {
+            "available": true,
+            "capabilities": [],
+            "deliveryServices": [],
+            "fqdn": "edge-cache-001.thecdn.example.com",
+            "geolocation": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "defaultLocation": false,
+              "latitude": 40.1178,
+              "longitude": -107.48025,
+              "postalCode": null,
+              "properties": {
+                "city": null,
+                "countryCode": null,
+                "countryName": null,
+                "latitude": "40.1178",
+                "longitude": "-107.48025",
+                "postalCode": null
+              }
+            },
+            "hashValues": {
+              "count": 1000,
+              "sha256_be_f64": "e5015a07726b61f01d4070881d322d2cbd6e92b65ef54860d1a854c1504c3d65"
+            },
+            "httpsPort": 443,
+            "id": "edge-cache-000",
+            "ip4": "12.34.0.100",
+            "ip6": "2001:dead:beef:0:c:0:0:10",
+            "order": 0,
+            "port": 8090
+          }
+        ],
+        "geolocation": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "defaultLocation": false,
+          "latitude": 40.1178,
+          "longitude": -107.48025,
+          "postalCode": null,
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "latitude": "40.1178",
+            "longitude": "-107.48025",
+            "postalCode": null
+          }
+        },
+        "id": "location-0",
+        "properties": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "id": "location-0",
+          "latitude": "40.1178",
+          "longitude": "-107.48025",
+          "postalCode": null
+        },
+        "useClosestGeoLoc": true
+      },
+      "case": "coverage-location",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 7,
+      "method": "GET",
+      "path": "/crs/coveragezone/cachelocation",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "ip"
+      ],
+      "status": 200,
+      "target": "/crs/coveragezone/cachelocation?deliveryServiceId=http-only-test&ip={fixtureIpv4}"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": [
+        {
+          "available": true,
+          "capabilities": [],
+          "deliveryServices": [
+            {
+              "deliveryServiceId": "http-only-test",
+              "fqdn": "edge-cache-001.http-only-test.thecdn.example.com"
+            },
+            {
+              "deliveryServiceId": "wire-malformed",
+              "fqdn": "edge-cache-001.wire-malformed.thecdn.example.com"
+            },
+            {
+              "deliveryServiceId": "wire-denied",
+              "fqdn": "edge-cache-001.wire-denied.thecdn.example.com"
+            }
+          ],
+          "fqdn": "edge-cache-001.thecdn.example.com",
+          "geolocation": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "defaultLocation": false,
+            "latitude": 40.1178,
+            "longitude": -107.48025,
+            "postalCode": null,
+            "properties": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "latitude": "40.1178",
+              "longitude": "-107.48025",
+              "postalCode": null
+            }
+          },
+          "hashValues": {
+            "count": 1000,
+            "sha256_be_f64": "e5015a07726b61f01d4070881d322d2cbd6e92b65ef54860d1a854c1504c3d65"
+          },
+          "httpsPort": 443,
+          "id": "edge-cache-001",
+          "ip4": "12.34.0.101",
+          "ip6": "2001:dead:beef:0:c:0:0:11",
+          "order": 0,
+          "port": 8090
+        }
+      ],
+      "case": "coverage-caches",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 8,
+      "method": "GET",
+      "path": "/crs/coveragezone/caches",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "cacheLocationId"
+      ],
+      "status": 200,
+      "target": "/crs/coveragezone/caches?deliveryServiceId=http-only-test&cacheLocationId=location-0"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "backupCacheGroups": null,
+        "caches": [
+          {
+            "available": true,
+            "capabilities": [],
+            "deliveryServices": [
+              {
+                "deliveryServiceId": "csd-target-2",
+                "fqdn": "edge-cache-csd-1.csd-target-2.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "csd-target-1",
+                "fqdn": "edge-cache-csd-1.csd-target-1.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "ds-geoblock-include",
+                "fqdn": "edge-cache-csd-1.ds-geoblock-include.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "ds-geoblock-redirect-https",
+                "fqdn": "edge-cache-csd-1.ds-geoblock-redirect-https.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "policy-anonymous",
+                "fqdn": "edge-cache-csd-1.policy-anonymous.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "csd-target-5",
+                "fqdn": "edge-cache-csd-1.csd-target-5.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "steering-target-2",
+                "fqdn": "edge-cache-csd-1.steering-target-2.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "csd-target-4",
+                "fqdn": "edge-cache-csd-1.csd-target-4.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "ds-geoblock-exclude",
+                "fqdn": "edge-cache-csd-1.ds-geoblock-exclude.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "steering-target-1",
+                "fqdn": "edge-cache-csd-1.steering-target-1.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "csd-target-3",
+                "fqdn": "edge-cache-csd-1.csd-target-3.thecdn.example.com"
+              }
+            ],
+            "fqdn": "edge-cache-csd-1.thecdn.example.com",
+            "geolocation": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "defaultLocation": false,
+              "latitude": 37.0,
+              "longitude": -87.0,
+              "postalCode": null,
+              "properties": {
+                "city": null,
+                "countryCode": null,
+                "countryName": null,
+                "latitude": "37.0",
+                "longitude": "-87.0",
+                "postalCode": null
+              }
+            },
+            "hashValues": {
+              "count": 1000,
+              "sha256_be_f64": "2de798bd13a2533160e8fc2d8ca48ca9d6dd0987d359aa3cb1175e8b31b68929"
+            },
+            "httpsPort": 443,
+            "id": "edge-cache-csd-1",
+            "ip4": "12.34.8.201",
+            "ip6": "2001:dead:beef:8:c:0:0:81",
+            "order": 0,
+            "port": 8090
+          },
+          {
+            "available": true,
+            "capabilities": [],
+            "deliveryServices": [
+              {
+                "deliveryServiceId": "csd-target-2",
+                "fqdn": "edge-cache-csd-2.csd-target-2.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "csd-target-1",
+                "fqdn": "edge-cache-csd-2.csd-target-1.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "csd-target-5",
+                "fqdn": "edge-cache-csd-2.csd-target-5.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "csd-target-4",
+                "fqdn": "edge-cache-csd-2.csd-target-4.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "csd-target-3",
+                "fqdn": "edge-cache-csd-2.csd-target-3.thecdn.example.com"
+              }
+            ],
+            "fqdn": "edge-cache-csd-2.thecdn.example.com",
+            "geolocation": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "defaultLocation": false,
+              "latitude": 37.0,
+              "longitude": -87.0,
+              "postalCode": null,
+              "properties": {
+                "city": null,
+                "countryCode": null,
+                "countryName": null,
+                "latitude": "37.0",
+                "longitude": "-87.0",
+                "postalCode": null
+              }
+            },
+            "hashValues": {
+              "count": 1000,
+              "sha256_be_f64": "bacfa314640a1c5d7d0cd3fe206267755858ecd21ffde5d220096d0ae1a89994"
+            },
+            "httpsPort": 443,
+            "id": "edge-cache-csd-2",
+            "ip4": "12.34.8.202",
+            "ip6": "2001:dead:beef:8:c:0:0:82",
+            "order": 0,
+            "port": 8090
+          }
+        ],
+        "geolocation": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "defaultLocation": false,
+          "latitude": 0.0,
+          "longitude": 0.0,
+          "postalCode": null,
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "latitude": "0.0",
+            "longitude": "0.0",
+            "postalCode": null
+          }
+        },
+        "id": "deep.csd-group",
+        "properties": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "id": "deep.csd-group",
+          "latitude": "0.0",
+          "longitude": "0.0",
+          "postalCode": null
+        },
+        "useClosestGeoLoc": true
+      },
+      "case": "deep-location",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 9,
+      "method": "GET",
+      "path": "/crs/deepcoveragezone/cachelocation",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "ip"
+      ],
+      "status": 200,
+      "target": "/crs/deepcoveragezone/cachelocation?deliveryServiceId=csd-target-1&ip={fixtureDeepIpv4}"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "id": "http-only-test"
+      },
+      "case": "delivery-matched",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 10,
+      "method": "GET",
+      "path": "/crs/deliveryservices",
+      "request_query_keys": [
+        "url"
+      ],
+      "status": 200,
+      "target": "/crs/deliveryservices?url=http%3A%2F%2Ftr.http-only-test.bar%2Fstuff"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "caches": [
+          {
+            "adminStatus": null,
+            "availBW": 0,
+            "cacheId": "edge-cache-001",
+            "cacheOnline": true,
+            "connections": 0,
+            "currentBW": 0,
+            "fqdn": "edge-cache-001.thecdn.example.com",
+            "ipAddresses": [
+              "12.34.0.101",
+              "2001:dead:beef:0:c:0:0:11"
+            ],
+            "lastUpdateHealthy": false,
+            "lastUpdateTime": 0,
+            "port": 0
+          },
+          {
+            "adminStatus": null,
+            "availBW": 0,
+            "cacheId": "edge-cache-002",
+            "cacheOnline": true,
+            "connections": 0,
+            "currentBW": 0,
+            "fqdn": "edge-cache-002.thecdn.example.com",
+            "ipAddresses": [
+              "12.34.0.102",
+              "2001:dead:beef:0:c:0:0:12"
+            ],
+            "lastUpdateHealthy": false,
+            "lastUpdateTime": 0,
+            "port": 0
+          },
+          {
+            "adminStatus": null,
+            "availBW": 0,
+            "cacheId": "edge-cache-000",
+            "cacheOnline": true,
+            "connections": 0,
+            "currentBW": 0,
+            "fqdn": "edge-cache-001.thecdn.example.com",
+            "ipAddresses": [
+              "12.34.0.100",
+              "2001:dead:beef:0:c:0:0:10"
+            ],
+            "lastUpdateHealthy": false,
+            "lastUpdateTime": 0,
+            "port": 0
+          }
+        ]
+      },
+      "case": "location-caches",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 11,
+      "method": "GET",
+      "path": "/crs/locations/location-0/caches",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/locations/location-0/caches"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "locations": [
+          "location-0",
+          "location-1",
+          "location-2",
+          "location-3",
+          "location-4",
+          "location-7",
+          "location-8",
+          "location-9",
+          "location-csd"
+        ]
+      },
+      "case": "locations",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 12,
+      "method": "GET",
+      "path": "/crs/locations",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/locations"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "locations": {
+          "location-0": [
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-001",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-001.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.0.101",
+                "2001:dead:beef:0:c:0:0:11"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-002",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-002.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.0.102",
+                "2001:dead:beef:0:c:0:0:12"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-000",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-001.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.0.100",
+                "2001:dead:beef:0:c:0:0:10"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            }
+          ],
+          "location-1": [
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-012",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-012.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.1.102",
+                "2001:dead:beef:1:c:0:0:12"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-010",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-010.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.1.100",
+                "2001:dead:beef:1:c:0:0:1a"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-011",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-011.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.1.101",
+                "2001:dead:beef:1:c:0:0:11"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            }
+          ],
+          "location-2": [
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-020",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-020.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.2.100",
+                "2001:dead:beef:2:c:0:0:1a"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-021",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-021.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.2.101",
+                "2001:dead:beef:2:c:0:0:11"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-022",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-022.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.2.102",
+                "2001:dead:beef:2:c:0:0:12"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            }
+          ],
+          "location-3": [
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-030",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-030.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.3.100",
+                "2001:dead:beef:3:c:0:0:1a"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-031",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-031.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.3.101",
+                "2001:dead:beef:3:c:0:0:11"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-032",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-032.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.3.102",
+                "2001:dead:beef:3:c:0:0:12"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            }
+          ],
+          "location-4": [
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-041",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-041.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.4.101",
+                "2001:dead:beef:4:c:0:0:11"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-042",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-042.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.4.102",
+                "2001:dead:beef:4:c:0:0:12"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-040",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-040.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.4.100",
+                "2001:dead:beef:4:c:0:0:1a"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            }
+          ],
+          "location-7": [
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-070",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-070.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.7.100",
+                "2001:dead:beef:7:c:0:0:1a"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-071",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-071.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.7.101",
+                "2001:dead:beef:7:c:0:0:11"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-072",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-072.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.7.102",
+                "2001:dead:beef:7:c:0:0:12"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            }
+          ],
+          "location-8": [
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-081",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-081.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.8.101",
+                "2001:dead:beef:8:c:0:0:11"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-082",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-082.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.8.102",
+                "2001:dead:beef:8:c:0:0:12"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-080",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-080.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.8.100",
+                "2001:dead:beef:8:c:0:0:1a"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            }
+          ],
+          "location-9": [],
+          "location-csd": [
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-csd-1",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-csd-1.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.8.201",
+                "2001:dead:beef:8:c:0:0:81"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-csd-2",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-csd-2.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.8.202",
+                "2001:dead:beef:8:c:0:0:82"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            },
+            {
+              "adminStatus": null,
+              "availBW": 0,
+              "cacheId": "edge-cache-csd-3",
+              "cacheOnline": true,
+              "connections": 0,
+              "currentBW": 0,
+              "fqdn": "edge-cache-csd-3.thecdn.example.com",
+              "ipAddresses": [
+                "12.34.8.203",
+                "2001:dead:beef:8:c:0:0:83"
+              ],
+              "lastUpdateHealthy": false,
+              "lastUpdateTime": 0,
+              "port": 0
+            }
+          ]
+        }
+      },
+      "case": "all-location-caches",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 13,
+      "method": "GET",
+      "path": "/crs/locations/caches",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/locations/caches"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "app": {
+          "buildTimestamp": {
+            "volatile": "build-date-string"
+          },
+          "deploy-dir": "/opt/traffic_router",
+          "git-revision": "8fcb7f615",
+          "name": "traffic_router",
+          "version": "8.1.0"
+        },
+        "stats": {
+          "appStartTime": {
+            "volatile": "epoch-milliseconds-integer"
+          },
+          "averageDnsTime": {
+            "volatile": "elapsed-milliseconds-integer"
+          },
+          "averageHttpTime": {
+            "volatile": "elapsed-milliseconds-integer"
+          },
+          "dnsMap": {},
+          "httpMap": {
+            "cdn.csd-target-1.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "cdn.csd-target-2.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "cdn.csd-target-3.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "cdn.csd-target-4.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "cdn.csd-target-5.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "cdn.ds-geoblock-exclude.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "cdn.ds-geoblock-include.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "cdn.ds-geoblock-redirect-https.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "cdn.policy-anonymous.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "tr.http-only-test.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "tr.steering-target-1.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "tr.steering-target-2.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "tr.wire-denied.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            },
+            "tr.wire-malformed.thecdn.example.com": {
+              "czCount": 0,
+              "deepCzCount": 0,
+              "dsrCount": 0,
+              "errCount": 0,
+              "fedCount": 0,
+              "geoCount": 0,
+              "missCount": 0,
+              "regionalAlternateCount": 0,
+              "regionalDeniedCount": 0,
+              "staticRouteCount": 0
+            }
+          },
+          "totalDnsCount": 0,
+          "totalDsMissCount": 0,
+          "totalHttpCount": 14,
+          "updateTracker": {
+            "lastCacheStateChange": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastCacheStateCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastConfigChange": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastConfigCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastDeepNetworkUpdaterCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastDeepNetworkUpdaterUpdate": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastFederationsWatcherCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastFederationsWatcherUpdate": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastGeolocationDatabaseUpdaterCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastGeolocationDatabaseUpdaterUpdate": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastHttpsCertificatesCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastHttpsCertificatesFetchAttempt": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastHttpsCertificatesFetchSuccess": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastHttpsCertificatesUpdate": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastLetsEncryptDnsChallengeWatcherCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastNetworkUpdaterCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastNetworkUpdaterUpdate": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastSteeringWatcherCheck": {
+              "volatile": "epoch-milliseconds-integer"
+            },
+            "lastSteeringWatcherUpdate": {
+              "volatile": "epoch-milliseconds-integer"
+            }
+          }
+        }
+      },
+      "case": "stats",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 14,
+      "method": "GET",
+      "path": "/crs/stats",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/stats"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "locationByCoverageZone": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "id": "location-0",
+          "latitude": "40.1178",
+          "longitude": "-107.48025",
+          "postalCode": null
+        },
+        "locationByDeepCoverageZone": "not found",
+        "locationByFederation": "not found",
+        "locationByGeo": {
+          "city": null,
+          "countryCode": "US",
+          "countryName": "United States",
+          "latitude": "37.751",
+          "longitude": "-97.822",
+          "postalCode": null
+        },
+        "requestIp": {
+          "fixture": "fixtureIpv4"
+        }
+      },
+      "case": "ip-stats",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 15,
+      "method": "GET",
+      "path": "/crs/stats/ip/{fixtureIpv4}",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/stats/ip/{fixtureIpv4}"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "locationByCoverageZone": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "id": "location-csd",
+          "latitude": "37.0",
+          "longitude": "-87.0",
+          "postalCode": null
+        },
+        "locationByDeepCoverageZone": {
+          "caches": [
+            "edge-cache-csd-1",
+            "edge-cache-csd-2"
+          ],
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "id": "deep.csd-group",
+            "latitude": "0.0",
+            "longitude": "0.0",
+            "postalCode": null
+          }
+        },
+        "locationByFederation": "not found",
+        "locationByGeo": "not found",
+        "requestIp": {
+          "fixture": "fixtureDeepIpv4"
+        }
+      },
+      "case": "ip-stats-deep",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 15,
+      "method": "GET",
+      "path": "/crs/stats/ip/{fixtureDeepIpv4}",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/stats/ip/{fixtureDeepIpv4}"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "locationByCoverageZone": "not found",
+        "locationByDeepCoverageZone": "not found",
+        "locationByFederation": [
+          {
+            "deliveryService": "federation-test",
+            "federationMappings": [
+              {
+                "cname": "foo.kabletown.net.",
+                "ttl": 30
+              },
+              {
+                "cname": "www.google.com.",
+                "ttl": 30
+              },
+              {
+                "cname": "example.com.",
+                "ttl": 30
+              }
+            ]
+          }
+        ],
+        "locationByGeo": {
+          "city": null,
+          "countryCode": "US",
+          "countryName": "United States",
+          "latitude": "37.751",
+          "longitude": "-97.822",
+          "postalCode": null
+        },
+        "requestIp": {
+          "fixture": "fixtureFederationIpv4"
+        }
+      },
+      "case": "ip-stats-federation",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 15,
+      "method": "GET",
+      "path": "/crs/stats/ip/{fixtureFederationIpv4}",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/stats/ip/{fixtureFederationIpv4}"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": [
+        {
+          "clientSteering": true,
+          "deliveryService": "client-steering-test-2",
+          "filters": [],
+          "targets": [
+            {
+              "deliveryService": "steering-target-1",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 0,
+                "sha256_be_f64": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": -100,
+              "weight": 0
+            },
+            {
+              "deliveryService": "steering-target-2",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 0,
+                "sha256_be_f64": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": -101,
+              "weight": 0
+            },
+            {
+              "deliveryService": "client-steering-target-1",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 0,
+                "sha256_be_f64": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 1,
+              "weight": 0
+            },
+            {
+              "deliveryService": "client-steering-target-2",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 0,
+                "sha256_be_f64": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": -1,
+              "weight": 0
+            },
+            {
+              "deliveryService": "client-steering-target-3",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "f47c93fad2264ed4bed6079c52594ca822bc52593e6ab2b8ce4f2c1661317143"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "client-steering-target-4",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "d1818bca2bd131da2552be62171125798536d404926e298bbda788ea7e575227"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "steering-target-3",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 0,
+                "sha256_be_f64": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 6000,
+              "weight": 0
+            },
+            {
+              "deliveryService": "steering-target-4",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 0,
+                "sha256_be_f64": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 5001,
+              "weight": 0
+            }
+          ]
+        },
+        {
+          "clientSteering": true,
+          "deliveryService": "client-steering-test-1",
+          "filters": [],
+          "targets": [
+            {
+              "deliveryService": "client-steering-target-1",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "3bef371fdec527337a1a1d3a4779c278110d44b7bc1cb09862fcff8683450de2"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "client-steering-target-2",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "3151b052d0937151c80b44a213f3891d56bec9a3fe7d2369f0b9da5b031e3ef2"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            }
+          ]
+        },
+        {
+          "clientSteering": false,
+          "deliveryService": "steering-test-2",
+          "filters": [],
+          "targets": [
+            {
+              "deliveryService": "steering-target-3",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "79c3c17c00953a85cfea565d58e72d93e8c43a16aeced9f126ea2bc47448ccae"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "steering-target-4",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "af12b6149dec947669dba10d8448d7a73f746723b34f8ae891f6b6fef817e39b"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            }
+          ]
+        },
+        {
+          "clientSteering": false,
+          "deliveryService": "steering-test-1",
+          "filters": [
+            {
+              "deliveryService": "steering-target-1",
+              "pattern": ".*/force-to-target-1/.*"
+            },
+            {
+              "deliveryService": "steering-target-2",
+              "pattern": ".*/force-to-target-2/.*"
+            }
+          ],
+          "targets": [
+            {
+              "deliveryService": "steering-target-1",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "48fec4c328f04b9a06413b9b963ca616e9d244013a750cff1d6770455b238992"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "steering-target-2",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "2b6b214db391e30091b33b9d05a354dcc005f4d64d5cc37d7f5e32f6946872bc"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            }
+          ]
+        },
+        {
+          "clientSteering": true,
+          "deliveryService": "client-steering-diversity-test",
+          "filters": [],
+          "targets": [
+            {
+              "deliveryService": "csd-target-1",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "88985fc1dfdf6650f3814b58b4a9bcf2ed9a42c9d7865f3b402a9b4258937670"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "csd-target-2",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "ef43cd40bb0eeb6d4f74cb6764ab98dec9986f661c932fc4541b21b8158b0efe"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "csd-target-3",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "f08128e033057916ecc63752bb1b13555bd49e4a0c611f529187d6857a06e4e3"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "csd-target-4",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "0e45f08f98897375a056836bb62bcd22f65afdb9fc090e0913976bb520ead257"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            },
+            {
+              "deliveryService": "csd-target-5",
+              "geoOrder": 0,
+              "geolocation": null,
+              "hashValues": {
+                "count": 16,
+                "sha256_be_f64": "37c18c8bdf7d66fd0cf68aa04e19727782c45f6883fc2b7fb311a024f19f9c37"
+              },
+              "latitude": 0.0,
+              "longitude": 0.0,
+              "order": 0,
+              "weight": 16
+            }
+          ]
+        }
+      ],
+      "case": "steering",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 16,
+      "method": "GET",
+      "path": "/crs/steering",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/steering"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "dynamicZoneCaches": {
+          "averageLoadPenalty": {
+            "volatile": "elapsed-nanoseconds-number"
+          },
+          "evictionCount": 0,
+          "hitCount": 0,
+          "hitRate": 0.0,
+          "loadCount": 48,
+          "loadExceptionCount": 0,
+          "loadExceptionRate": 0.0,
+          "loadSuccessCount": 48,
+          "missCount": 48,
+          "missRate": 1.0,
+          "requestCount": 48,
+          "totalLoadTime": {
+            "volatile": "elapsed-nanoseconds-integer"
+          }
+        },
+        "staticZoneCaches": {
+          "averageLoadPenalty": {
+            "volatile": "elapsed-nanoseconds-number"
+          },
+          "evictionCount": 0,
+          "hitCount": 0,
+          "hitRate": 0.0,
+          "loadCount": 17,
+          "loadExceptionCount": 0,
+          "loadExceptionRate": 0.0,
+          "loadSuccessCount": 17,
+          "missCount": 17,
+          "missRate": 1.0,
+          "requestCount": 17,
+          "totalLoadTime": {
+            "volatile": "elapsed-nanoseconds-integer"
+          }
+        }
+      },
+      "case": "zones-caches",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 17,
+      "method": "GET",
+      "path": "/crs/stats/zones/caches",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/stats/zones/caches"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "averageLoadPenalty": {
+          "volatile": "elapsed-nanoseconds-number"
+        },
+        "evictionCount": 0,
+        "hitCount": 0,
+        "hitRate": 0.0,
+        "loadCount": 17,
+        "loadExceptionCount": 0,
+        "loadExceptionRate": 0.0,
+        "loadSuccessCount": 17,
+        "missCount": 17,
+        "missRate": 1.0,
+        "requestCount": 17,
+        "totalLoadTime": {
+          "volatile": "elapsed-nanoseconds-integer"
+        }
+      },
+      "case": "zones-static",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 18,
+      "method": "GET",
+      "path": "/crs/stats/zones/caches/static",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/stats/zones/caches/static"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "averageLoadPenalty": {
+          "volatile": "elapsed-nanoseconds-number"
+        },
+        "evictionCount": 0,
+        "hitCount": 0,
+        "hitRate": 0.0,
+        "loadCount": 48,
+        "loadExceptionCount": 0,
+        "loadExceptionRate": 0.0,
+        "loadSuccessCount": 48,
+        "missCount": 48,
+        "missRate": 1.0,
+        "requestCount": 48,
+        "totalLoadTime": {
+          "volatile": "elapsed-nanoseconds-integer"
+        }
+      },
+      "case": "zones-dynamic",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 18,
+      "method": "GET",
+      "path": "/crs/stats/zones/caches/dynamic",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/stats/zones/caches/dynamic"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": null,
+      "case": "locations-head",
+      "connector": "management",
+      "content_length": 134,
+      "content_type": "application/json",
+      "entity": "empty",
+      "handler": 12,
+      "method": "HEAD",
+      "path": "/crs/locations",
+      "request_query_keys": [],
+      "status": 200,
+      "target": "/crs/locations"
+    },
+    {
+      "allow": "GET, HEAD",
+      "authority": "tr.http-only-test.bar",
+      "body": null,
+      "case": "locations-post",
+      "connector": "management",
+      "content_type": "text/html;charset=utf-8",
+      "entity": "tomcat-error-html",
+      "handler": 12,
+      "method": "POST",
+      "path": "/crs/locations",
+      "request_query_keys": [],
+      "status": 405,
+      "target": "/crs/locations"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": null,
+      "case": "unknown-location",
+      "connector": "management",
+      "content_type": "text/html;charset=utf-8",
+      "entity": "tomcat-error-html",
+      "handler": 11,
+      "method": "GET",
+      "path": "/crs/locations/unknown-location/caches",
+      "request_query_keys": [],
+      "status": 500,
+      "target": "/crs/locations/unknown-location/caches"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": {
+        "backupCacheGroups": null,
+        "caches": [
+          {
+            "available": true,
+            "capabilities": [],
+            "deliveryServices": [
+              {
+                "deliveryServiceId": "http-only-test",
+                "fqdn": "edge-cache-001.http-only-test.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "wire-malformed",
+                "fqdn": "edge-cache-001.wire-malformed.thecdn.example.com"
+              },
+              {
+                "deliveryServiceId": "wire-denied",
+                "fqdn": "edge-cache-001.wire-denied.thecdn.example.com"
+              }
+            ],
+            "fqdn": "edge-cache-001.thecdn.example.com",
+            "geolocation": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "defaultLocation": false,
+              "latitude": 40.1178,
+              "longitude": -107.48025,
+              "postalCode": null,
+              "properties": {
+                "city": null,
+                "countryCode": null,
+                "countryName": null,
+                "latitude": "40.1178",
+                "longitude": "-107.48025",
+                "postalCode": null
+              }
+            },
+            "hashValues": {
+              "count": 1000,
+              "sha256_be_f64": "e5015a07726b61f01d4070881d322d2cbd6e92b65ef54860d1a854c1504c3d65"
+            },
+            "httpsPort": 443,
+            "id": "edge-cache-001",
+            "ip4": "12.34.0.101",
+            "ip6": "2001:dead:beef:0:c:0:0:11",
+            "order": 0,
+            "port": 8090
+          },
+          {
+            "available": true,
+            "capabilities": [],
+            "deliveryServices": [],
+            "fqdn": "edge-cache-002.thecdn.example.com",
+            "geolocation": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "defaultLocation": false,
+              "latitude": 40.1178,
+              "longitude": -107.48025,
+              "postalCode": null,
+              "properties": {
+                "city": null,
+                "countryCode": null,
+                "countryName": null,
+                "latitude": "40.1178",
+                "longitude": "-107.48025",
+                "postalCode": null
+              }
+            },
+            "hashValues": {
+              "count": 1000,
+              "sha256_be_f64": "877c0727433f7accfc6ed24104941c92e5a536af20989ab01a3e35948deb16a1"
+            },
+            "httpsPort": 443,
+            "id": "edge-cache-002",
+            "ip4": "12.34.0.102",
+            "ip6": "2001:dead:beef:0:c:0:0:12",
+            "order": 0,
+            "port": 8090
+          },
+          {
+            "available": true,
+            "capabilities": [],
+            "deliveryServices": [],
+            "fqdn": "edge-cache-001.thecdn.example.com",
+            "geolocation": {
+              "city": null,
+              "countryCode": null,
+              "countryName": null,
+              "defaultLocation": false,
+              "latitude": 40.1178,
+              "longitude": -107.48025,
+              "postalCode": null,
+              "properties": {
+                "city": null,
+                "countryCode": null,
+                "countryName": null,
+                "latitude": "40.1178",
+                "longitude": "-107.48025",
+                "postalCode": null
+              }
+            },
+            "hashValues": {
+              "count": 1000,
+              "sha256_be_f64": "e5015a07726b61f01d4070881d322d2cbd6e92b65ef54860d1a854c1504c3d65"
+            },
+            "httpsPort": 443,
+            "id": "edge-cache-000",
+            "ip4": "12.34.0.100",
+            "ip6": "2001:dead:beef:0:c:0:0:10",
+            "order": 0,
+            "port": 8090
+          }
+        ],
+        "geolocation": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "defaultLocation": false,
+          "latitude": 40.1178,
+          "longitude": -107.48025,
+          "postalCode": null,
+          "properties": {
+            "city": null,
+            "countryCode": null,
+            "countryName": null,
+            "latitude": "40.1178",
+            "longitude": "-107.48025",
+            "postalCode": null
+          }
+        },
+        "id": "location-0",
+        "properties": {
+          "city": null,
+          "countryCode": null,
+          "countryName": null,
+          "id": "location-0",
+          "latitude": "40.1178",
+          "longitude": "-107.48025",
+          "postalCode": null
+        },
+        "useClosestGeoLoc": true
+      },
+      "case": "coverage-location-post",
+      "connector": "management",
+      "content_type": "application/json",
+      "entity": "json",
+      "handler": 7,
+      "method": "POST",
+      "path": "/crs/coveragezone/cachelocation",
+      "request_query_keys": [
+        "deliveryServiceId",
+        "ip"
+      ],
+      "status": 200,
+      "target": "/crs/coveragezone/cachelocation?deliveryServiceId=http-only-test&ip={fixtureIpv4}"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": null,
+      "case": "coverage-missing-ip",
+      "connector": "management",
+      "content_type": "text/html;charset=utf-8",
+      "entity": "tomcat-error-html",
+      "handler": 7,
+      "method": "GET",
+      "path": "/crs/coveragezone/cachelocation",
+      "request_query_keys": [
+        "deliveryServiceId"
+      ],
+      "status": 400,
+      "target": "/crs/coveragezone/cachelocation?deliveryServiceId=http-only-test"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": null,
+      "case": "invalid-url",
+      "connector": "management",
+      "content_type": null,
+      "entity": "empty",
+      "handler": 10,
+      "method": "GET",
+      "path": "/crs/deliveryservices",
+      "request_query_keys": [
+        "url"
+      ],
+      "status": 400,
+      "target": "/crs/deliveryservices?url=malformed"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": null,
+      "case": "delivery-unmatched",
+      "connector": "management",
+      "content_type": null,
+      "entity": "empty",
+      "handler": 10,
+      "method": "GET",
+      "path": "/crs/deliveryservices",
+      "request_query_keys": [
+        "url"
+      ],
+      "status": 404,
+      "target": "/crs/deliveryservices?url=http%3A%2F%2Funmatched.example.test%2F"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": null,
+      "case": "zones-unknown-filter",
+      "connector": "management",
+      "content_type": "text/html;charset=utf-8",
+      "entity": "tomcat-error-html",
+      "handler": null,
+      "method": "GET",
+      "path": "/crs/stats/zones/caches/unrecognized",
+      "request_query_keys": [],
+      "status": 404,
+      "target": "/crs/stats/zones/caches/unrecognized"
+    },
+    {
+      "authority": "tr.http-only-test.bar",
+      "body": null,
+      "case": "stats-in-routing",
+      "connector": "routing",
+      "content_type": null,
+      "entity": "empty",
+      "handler": null,
+      "location": "http://failure.example.test/crs/stats",
+      "method": "GET",
+      "path": "/crs/stats",
+      "request_query_keys": [],
+      "status": 302,
+      "target": "/crs/stats"
+    }
+  ],
+  "handlers": [
+    {
+      "cases": [
+        "hash-coverage"
+      ],
+      "controller": "ConsistentHashController",
+      "mapping": "@RequestMapping(value = \"/cache/coveragezone\")",
+      "method": "hashCoverageZoneCache",
+      "parameters": "ip,deliveryServiceId,requestPath",
+      "prefix": "/crs/consistenthash"
+    },
+    {
+      "cases": [
+        "hash-deep"
+      ],
+      "controller": "ConsistentHashController",
+      "mapping": "@RequestMapping(value = \"/cache/deep/coveragezone\")",
+      "method": "hashCoverageZoneDeepCache",
+      "parameters": "ip,deliveryServiceId,requestPath",
+      "prefix": "/crs/consistenthash"
+    },
+    {
+      "cases": [
+        "hash-geography"
+      ],
+      "controller": "ConsistentHashController",
+      "mapping": "@RequestMapping(value = \"/cache/geolocation\")",
+      "method": "hashGeolocatedCache",
+      "parameters": "ip,deliveryServiceId,requestPath",
+      "prefix": "/crs/consistenthash"
+    },
+    {
+      "cases": [
+        "hash-delivery-service"
+      ],
+      "controller": "ConsistentHashController",
+      "mapping": "@RequestMapping(value = \"/deliveryservice\")",
+      "method": "hashDeliveryService",
+      "parameters": "deliveryServiceId,requestPath",
+      "prefix": "/crs/consistenthash"
+    },
+    {
+      "cases": [
+        "hash-regex"
+      ],
+      "controller": "ConsistentHashController",
+      "mapping": "@RequestMapping(value = \"/patternbased/regex\")",
+      "method": "testPatternBasedRegex",
+      "parameters": "regex,requestPath",
+      "prefix": "/crs/consistenthash"
+    },
+    {
+      "cases": [
+        "hash-service-regex"
+      ],
+      "controller": "ConsistentHashController",
+      "mapping": "@RequestMapping(value = \"/patternbased/deliveryservice\")",
+      "method": "testPatternBasedDeliveryService",
+      "parameters": "deliveryServiceId,requestPath",
+      "prefix": "/crs/consistenthash"
+    },
+    {
+      "cases": [
+        "hash-steering"
+      ],
+      "controller": "ConsistentHashController",
+      "mapping": "@RequestMapping(value = \"/cache/coveragezone/steering\")",
+      "method": "hashSteeringCoverageZoneCache",
+      "parameters": "ip,deliveryServiceId,requestPath",
+      "prefix": "/crs/consistenthash"
+    },
+    {
+      "cases": [
+        "coverage-location"
+      ],
+      "controller": "CoverageZoneController",
+      "mapping": "@RequestMapping(value = \"/cachelocation\")",
+      "method": "getCacheLocationForIp",
+      "parameters": "ip,deliveryServiceId",
+      "prefix": "/crs/coveragezone"
+    },
+    {
+      "cases": [
+        "coverage-caches"
+      ],
+      "controller": "CoverageZoneController",
+      "mapping": "@RequestMapping(value = \"/caches\")",
+      "method": "getCachesForDeliveryService",
+      "parameters": "deliveryServiceId,cacheLocationId",
+      "prefix": "/crs/coveragezone"
+    },
+    {
+      "cases": [
+        "deep-location"
+      ],
+      "controller": "DeepCoverageZoneController",
+      "mapping": "@RequestMapping(value = \"/cachelocation\")",
+      "method": "getCacheLocationForIp",
+      "parameters": "ip,deliveryServiceId",
+      "prefix": "/crs/deepcoveragezone"
+    },
+    {
+      "cases": [
+        "delivery-matched"
+      ],
+      "controller": "DeliveryServicesController",
+      "mapping": "@RequestMapping",
+      "method": "getDeliveryService",
+      "parameters": "request,url",
+      "prefix": "/crs/deliveryservices"
+    },
+    {
+      "cases": [
+        "location-caches"
+      ],
+      "controller": "LocationController",
+      "mapping": "@RequestMapping(value = \"/{locID}/caches\", method = {RequestMethod.GET, RequestMethod.HEAD})",
+      "method": "getCaches",
+      "parameters": "locId",
+      "prefix": "/crs/locations"
+    },
+    {
+      "cases": [
+        "locations"
+      ],
+      "controller": "LocationController",
+      "mapping": "@RequestMapping(value = \"\", method = {RequestMethod.GET, RequestMethod.HEAD})",
+      "method": "getLocations",
+      "parameters": "",
+      "prefix": "/crs/locations"
+    },
+    {
+      "cases": [
+        "all-location-caches"
+      ],
+      "controller": "LocationController",
+      "mapping": "@RequestMapping(value = \"/caches\", method = {RequestMethod.GET, RequestMethod.HEAD})",
+      "method": "getCaches",
+      "parameters": "",
+      "prefix": "/crs/locations"
+    },
+    {
+      "cases": [
+        "stats"
+      ],
+      "controller": "StatsController",
+      "mapping": "@GetMapping",
+      "method": "getStats",
+      "parameters": "",
+      "prefix": "/crs/stats"
+    },
+    {
+      "cases": [
+        "ip-stats",
+        "ip-stats-deep",
+        "ip-stats-federation"
+      ],
+      "controller": "StatsController",
+      "mapping": "@GetMapping(value = \"/ip/{ip:.+}\")",
+      "method": "getCaches",
+      "parameters": "ip,geolocationProvider",
+      "prefix": "/crs/stats"
+    },
+    {
+      "cases": [
+        "steering"
+      ],
+      "controller": "SteeringController",
+      "mapping": "@RequestMapping",
+      "method": "getSteering",
+      "parameters": "",
+      "prefix": "/crs/steering"
+    },
+    {
+      "cases": [
+        "zones-caches"
+      ],
+      "controller": "ZonesController",
+      "mapping": "@RequestMapping(value = \"/caches\")",
+      "method": "getAllCachesStats",
+      "parameters": "",
+      "prefix": "/crs/stats/zones"
+    },
+    {
+      "cases": [
+        "zones-static",
+        "zones-dynamic"
+      ],
+      "controller": "ZonesController",
+      "mapping": "@RequestMapping(value = \"/caches/{filter:static|dynamic}\")",
+      "method": "getCachesStats",
+      "parameters": "filter",
+      "prefix": "/crs/stats/zones"
+    }
+  ],
+  "reload": {
+    "accepted_replacement": true,
+    "access_events": [
+      {
+        "client_marker_present": true,
+        "detail": null,
+        "location": "http://edge-cache-001.http-only-test.thecdn.example.com:8090/s12-reload",
+        "query_marker_present": true,
+        "reason": "CZ",
+        "service": "http-only-test",
+        "status": 302
+      },
+      {
+        "client_marker_present": true,
+        "detail": "DS_CZ_ONLY",
+        "location": "http://failure.example.test/s12-reload",
+        "query_marker_present": true,
+        "reason": "DS_REDIRECT",
+        "service": "http-only-test",
+        "status": 302
+      }
+    ],
+    "after": "http://failure.example.test/s12-reload",
+    "before": "http://edge-cache-001.http-only-test.thecdn.example.com:8090/s12-reload",
+    "config_generation": 1465084800,
+    "interleaved_stats_reads": true,
+    "route_requests": 2,
+    "tracked_http_delta": 2,
+    "update_tracker_keys": [
+      "lastCacheStateChange",
+      "lastCacheStateCheck",
+      "lastConfigChange",
+      "lastConfigCheck",
+      "lastDeepNetworkUpdaterCheck",
+      "lastDeepNetworkUpdaterUpdate",
+      "lastFederationsWatcherCheck",
+      "lastFederationsWatcherUpdate",
+      "lastGeolocationDatabaseUpdaterCheck",
+      "lastGeolocationDatabaseUpdaterUpdate",
+      "lastHttpsCertificatesCheck",
+      "lastHttpsCertificatesFetchAttempt",
+      "lastHttpsCertificatesFetchSuccess",
+      "lastHttpsCertificatesUpdate",
+      "lastLetsEncryptDnsChallengeWatcherCheck",
+      "lastNetworkUpdaterCheck",
+      "lastNetworkUpdaterUpdate",
+      "lastSteeringWatcherCheck",
+      "lastSteeringWatcherUpdate"
+    ]
+  }
+}

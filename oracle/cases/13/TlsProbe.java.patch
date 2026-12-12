@@ -1,0 +1,98 @@
+--- a/TlsProbe.java
++++ b/TlsProbe.java
+@@ -1,5 +1,7 @@
+ import com.sun.net.httpserver.HttpServer;
+ import java.io.BufferedInputStream;
++import java.io.BufferedReader;
++import java.io.InputStreamReader;
+ import java.lang.management.ManagementFactory;
+ import java.io.IOException;
+ import java.io.InputStream;
+@@ -64,15 +66,17 @@
+     private static final int TIMEOUT = 8000;
+     private static final ObjectMapper JSON = new ObjectMapper();
+     private final Path directory;
++    private final Path identities;
+     private final CertificateRegistry registry = CertificateRegistry.getInstance();
+     private final List<Map<String, Object>> rows = new ArrayList<>();
+     private final SSLContext trust;
+
+-    private TlsProbe(Path directory) throws Exception {
++    private TlsProbe(Path directory, Path identities) throws Exception {
+         this.directory = directory;
++        this.identities = identities;
+         KeyStore anchors = KeyStore.getInstance(KeyStore.getDefaultType());
+         anchors.load(null, null);
+-        try (InputStream input = Files.newInputStream(directory.resolve("root.pem"))) {
++        try (InputStream input = Files.newInputStream(identities.resolve("root.pem"))) {
+             anchors.setCertificateEntry("lab-root", CertificateFactory.getInstance("X.509").generateCertificate(input));
+         }
+         TrustManagerFactory verifier = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+@@ -82,12 +86,12 @@
+     }
+
+     private CertificateData material(String hostname, String leaf, String key, boolean reversed) throws IOException {
+-        String leafPem = Files.readString(directory.resolve(leaf + ".pem"));
+-        String issuer = Files.readString(directory.resolve("issuing.pem"));
++        String leafPem = Files.readString(identities.resolve(leaf + ".pem"));
++        String issuer = Files.readString(identities.resolve("issuing.pem"));
+         String chain = reversed ? issuer + leafPem : leafPem + issuer;
+         org.apache.traffic_control.traffic_router.shared.Certificate cert = new org.apache.traffic_control.traffic_router.shared.Certificate();
+         cert.setCrt(Base64.getEncoder().encodeToString(chain.getBytes(StandardCharsets.US_ASCII)));
+-        cert.setKey(Base64.getEncoder().encodeToString(Files.readAllBytes(directory.resolve(key + ".key"))));
++        cert.setKey(Base64.getEncoder().encodeToString(Files.readAllBytes(identities.resolve(key + ".key"))));
+         CertificateData item = new CertificateData();
+         item.setDeliveryservice(EXACT.equals(hostname) ? "secure-service" : leaf);
+         item.setHostname(hostname);
+@@ -174,7 +178,7 @@
+         throw new IOException("EOF in lab HTTP headers");
+     }
+
+-    private void run() throws Exception {
++    private void run(boolean trial) throws Exception {
+         // The lab supplies its default explicitly, so the registry never tries the host's API keystore.
+         registry.defaultAlias = DEFAULT;
+         // Force the deployed Languid connector to install its Bouncy Castle provider before decoding.
+@@ -229,6 +233,10 @@
+             if (port <= 0) {
+                 throw new IllegalStateException("TLS connector is not listening");
+             }
++            if (trial) {
++                serveTrial(port, fallback, exactA, exactB, wildcard);
++                return;
++            }
+             measure(port, "exact-a", EXACT, true, true);
+             measure(port, "wildcard", "edge.branch.fixture.test", true, true);
+             measure(port, "no-sni", DEFAULT, false, true);
+@@ -434,7 +442,30 @@
+         }
+     }
+
++    private void serveTrial(int port, CertificateData fallback, CertificateData exactA, CertificateData exactB,
++            CertificateData wildcard) throws Exception {
++        Path pending = directory.resolve("trace.incomplete");
++        JSON.writeValue(pending.toFile(), Map.of("https", port));
++        Files.move(pending, directory.resolve("trace.json"));
++        try (BufferedReader controls = new BufferedReader(new InputStreamReader(System.in))) {
++            for (String line; (line = controls.readLine()) != null;) {
++                var command = JSON.readTree(line);
++                String id = command.path("id").asText();
++                String identity = command.path("identity").asText();
++                if (!id.matches("stage-[0-9]+") || !List.of("a", "b").contains(identity)) {
++                    throw new IllegalArgumentException("Invalid TLS rotation command");
++                }
++                registry.importCertificateDataList(List.of(fallback, identity.equals("a") ? exactA : exactB, wildcard));
++                Path stage = directory.resolve(id + ".pending");
++                JSON.writeValue(stage.toFile(), Map.of("id", id, "identity", identity));
++                Files.move(stage, directory.resolve(id + ".accepted"));
++            }
++        }
++    }
++
+     public static void main(String[] args) throws Exception {
+-        new TlsProbe(Path.of(args[0])).run();
++        Path output = Path.of(args[0]);
++        Path identities = args.length > 2 ? Path.of(args[2]) : output;
++        new TlsProbe(output, identities).run(args.length > 1 && args[1].equals("trial"));
+     }
+ }

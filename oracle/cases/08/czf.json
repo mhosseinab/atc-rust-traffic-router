@@ -1,0 +1,1 @@
+{"coverageZones":{"location-0":{"network":["12.34.56.0/24"]},"location-csd":{"coordinates":{"latitude":10.0,"longitude":55.5},"network":["192.168.42.0/24","192.168.30.0/24","192.0.2.0/24"],"network6":["2001:550:90a::/48","fd12:3456::/64"]}}}

@@ -1,0 +1,1100 @@
+{
+  "contentServers": {
+    "edge-cache-csd-1": {
+      "type": "EDGE",
+      "profile": "EDGE_STATIC",
+      "status": "REPORTED",
+      "hashId": "edge-cache-csd-1@xmpp.cdn.example.com",
+      "fqdn": "edge-cache-csd-1.thecdn.example.com",
+      "port": "8090",
+      "ip": "12.34.8.201",
+      "ip6": "2001:dead:beef:8:C::81/64",
+      "cacheGroup": "cache-group-csd",
+      "locationId": "location-csd",
+      "hashCount": 1000,
+      "interfaceName": "bond0",
+      "deliveryServices": {
+        "csd-target-1": [
+          "edge-cache-csd-1.csd-target-1.thecdn.example.com"
+        ],
+        "csd-target-2": [
+          "edge-cache-csd-1.csd-target-2.thecdn.example.com"
+        ],
+        "csd-target-3": [
+          "edge-cache-csd-1.csd-target-3.thecdn.example.com"
+        ],
+        "csd-target-4": [
+          "edge-cache-csd-1.csd-target-4.thecdn.example.com"
+        ],
+        "csd-target-5": [
+          "edge-cache-csd-1.csd-target-5.thecdn.example.com"
+        ],
+        "policy-anonymous": [
+          "edge-cache-csd-1.policy-anonymous.thecdn.example.com"
+        ],
+        "ds-geoblock-exclude": [
+          "edge-cache-csd-1.ds-geoblock-exclude.thecdn.example.com"
+        ],
+        "ds-geoblock-include": [
+          "edge-cache-csd-1.ds-geoblock-include.thecdn.example.com"
+        ],
+        "ds-geoblock-redirect-https": [
+          "edge-cache-csd-1.ds-geoblock-redirect-https.thecdn.example.com"
+        ],
+        "steering-target-1": [
+          "edge-cache-csd-1.steering-target-1.thecdn.example.com"
+        ],
+        "steering-target-2": [
+          "edge-cache-csd-1.steering-target-2.thecdn.example.com"
+        ]
+      }
+    },
+    "edge-cache-csd-2": {
+      "type": "EDGE",
+      "profile": "EDGE_STATIC",
+      "status": "REPORTED",
+      "hashId": "edge-cache-csd-2@xmpp.cdn.example.com",
+      "fqdn": "edge-cache-csd-2.thecdn.example.com",
+      "port": "8090",
+      "ip": "12.34.8.202",
+      "ip6": "2001:dead:beef:8:C::82/64",
+      "cacheGroup": "cache-group-csd",
+      "locationId": "location-csd",
+      "hashCount": 1000,
+      "interfaceName": "bond0",
+      "deliveryServices": {
+        "csd-target-1": [
+          "edge-cache-csd-2.csd-target-1.thecdn.example.com"
+        ],
+        "csd-target-2": [
+          "edge-cache-csd-2.csd-target-2.thecdn.example.com"
+        ],
+        "csd-target-3": [
+          "edge-cache-csd-2.csd-target-3.thecdn.example.com"
+        ],
+        "csd-target-4": [
+          "edge-cache-csd-2.csd-target-4.thecdn.example.com"
+        ],
+        "csd-target-5": [
+          "edge-cache-csd-2.csd-target-5.thecdn.example.com"
+        ]
+      }
+    },
+    "edge-cache-csd-3": {
+      "type": "EDGE",
+      "profile": "EDGE_STATIC",
+      "status": "REPORTED",
+      "hashId": "edge-cache-csd-3@xmpp.cdn.example.com",
+      "fqdn": "edge-cache-csd-3.thecdn.example.com",
+      "port": "8090",
+      "ip": "12.34.8.203",
+      "ip6": "2001:dead:beef:8:C::83/64",
+      "cacheGroup": "cache-group-csd",
+      "locationId": "location-csd",
+      "hashCount": 1000,
+      "interfaceName": "bond0",
+      "deliveryServices": {
+        "csd-target-1": [
+          "edge-cache-csd-3.csd-target-1.thecdn.example.com"
+        ],
+        "csd-target-2": [
+          "edge-cache-csd-3.csd-target-2.thecdn.example.com"
+        ],
+        "csd-target-3": [
+          "edge-cache-csd-3.csd-target-3.thecdn.example.com"
+        ],
+        "csd-target-4": [
+          "edge-cache-csd-3.csd-target-4.thecdn.example.com"
+        ],
+        "csd-target-5": [
+          "edge-cache-csd-3.csd-target-5.thecdn.example.com"
+        ]
+      }
+    }
+  },
+  "contentRouters": {
+    "testing-tr-02": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "dc-chicago",
+      "ip6": "2001:dead:beef:123:1::2",
+      "api.port": "3333",
+      "fqdn": "testing-tr-02.cdn.example.com",
+      "ip": "12.34.20.2",
+      "profile": "ROUTER_TEST"
+    },
+    "testing-tr-01": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "dc-chicago",
+      "ip6": "2001:dead:beef:123:1::1",
+      "api.port": "3333",
+      "fqdn": "testing-tr-01.cdn.example.com",
+      "ip": "12.34.20.1",
+      "profile": "ROUTER_TEST"
+    },
+    "edge-testing-tr-08": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-9",
+      "ip6": "2001:dead:beef:124:1::8",
+      "api.port": "3333",
+      "fqdn": "edge-testing-tr-08.cdn.example.com",
+      "ip": "12.34.21.8",
+      "profile": "ROUTER_TEST"
+    },
+    "edge-testing-tr-06": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-9",
+      "ip6": "2001:dead:beef:124:1::6",
+      "api.port": "3333",
+      "fqdn": "edge-testing-tr-06.cdn.example.com",
+      "ip": "12.34.21.6",
+      "profile": "ROUTER_TEST"
+    },
+    "edge-testing-tr-07": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-9",
+      "ip6": "2001:dead:beef:124:1::7",
+      "api.port": "3333",
+      "fqdn": "edge-testing-tr-07.cdn.example.com",
+      "ip": "12.34.21.7",
+      "profile": "ROUTER_TEST"
+    },
+    "edge-testing-tr-01": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-0",
+      "ip6": "2001:dead:beef:124:1::1",
+      "api.port": "3333",
+      "fqdn": "edge-testing-tr-01.cdn.example.com",
+      "ip": "12.34.21.1",
+      "profile": "ROUTER_TEST"
+    },
+    "edge-testing-tr-03": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-0",
+      "ip6": "2001:dead:beef:124:1::3",
+      "api.port": "3333",
+      "fqdn": "edge-testing-tr-03.cdn.example.com",
+      "ip": "12.34.21.3",
+      "profile": "ROUTER_TEST"
+    },
+    "edge-testing-tr-04": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-0",
+      "ip6": "2001:dead:beef:124:1::4",
+      "api.port": "3333",
+      "fqdn": "edge-testing-tr-04.cdn.example.com",
+      "ip": "12.34.21.4",
+      "profile": "ROUTER_TEST"
+    },
+    "edge-testing-tr-02": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-0",
+      "ip6": "2001:dead:beef:124:1::2",
+      "api.port": "3333",
+      "fqdn": "edge-testing-tr-02.cdn.example.com",
+      "ip": "12.34.21.2",
+      "profile": "ROUTER_TEST"
+    },
+    "edge-testing-tr-05": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-9",
+      "ip6": "2001:dead:beef:124:1::5",
+      "api.port": "3333",
+      "fqdn": "edge-testing-tr-05.cdn.example.com",
+      "ip": "12.34.21.5",
+      "profile": "ROUTER_TEST"
+    }
+  },
+  "monitors": {
+    "testing-tmonitor-02": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-2",
+      "ip6": "2001:dead:beef:123:1::6/64",
+      "fqdn": "testing-tmonitor-02.cdn.example.com",
+      "ip": "12.34.1.200",
+      "profile": "MONITOR_TEST"
+    },
+    "testing-tmonitor-01": {
+      "port": "80",
+      "status": "ONLINE",
+      "location": "location-4",
+      "ip6": "2001:dead:beef:123:1::5/64",
+      "fqdn": "testing-tmonitor-01.cdn.example.com",
+      "ip": "12.34.1.201",
+      "profile": "MONITOR_TEST"
+    }
+  },
+  "deliveryServices": {
+    "client-steering-diversity-test": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "X-MoneyTrace"
+      ],
+      "domains": [
+        "client-steering-diversity-test.thecdn.example.com"
+      ],
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "ttl": "3600",
+      "ip6RoutingEnabled": "true",
+      "bypassDestination": {
+        "HTTP": {
+          "port": "80",
+          "fqdn": "client-steering-diversity-test.overflowcdn.net"
+        }
+      },
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "regionalGeoBlocking": "false",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.client-steering-diversity-test\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "soa": {
+        "expire": "604800",
+        "minimum": "30",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "staticDnsEntries": [],
+      "consistentHashRegex": "(/foo)",
+      "consistentHashQueryParams": [
+        "entry"
+      ]
+    },
+    "csd-target-1": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": false,
+        "acceptHttps": true
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "deepCachingType": "ALWAYS",
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "csd-target-1.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.csd-target-1\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": true,
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "consistentHashQueryParams": [
+        "item1"
+      ],
+      "anonymousBlockingEnabled": true
+    },
+    "csd-target-2": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "deepCachingType": "ALWAYS",
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "csd-target-2.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.csd-target-2\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": "false",
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "consistentHashQueryParams": [
+        "item2"
+      ]
+    },
+    "csd-target-3": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "deepCachingType": "ALWAYS",
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "csd-target-3.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.csd-target-3\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": "false",
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "consistentHashQueryParams": [
+        "item3"
+      ]
+    },
+    "csd-target-4": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "csd-target-4.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.csd-target-4\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": "false",
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "consistentHashQueryParams": [
+        "item4"
+      ]
+    },
+    "csd-target-5": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "csd-target-5.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.csd-target-5\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": "false",
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "consistentHashQueryParams": [
+        "item5"
+      ]
+    },
+    "steering-test-1": {
+      "sslEnabled": "false",
+      "consistentHashRegex": "/.*?(/.*?/).*?(.m3u8)",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "X-MoneyTrace"
+      ],
+      "domains": [
+        "steering-test-1.thecdn.example.com"
+      ],
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "ttl": "3600",
+      "ip6RoutingEnabled": "true",
+      "bypassDestination": {
+        "HTTP": {
+          "port": "80",
+          "fqdn": "steering-test-1.overflowcdn.net"
+        }
+      },
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "coverageZoneOnly": "false",
+      "routingName": "tr",
+      "regionalGeoBlocking": "false",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.steering-test-1\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "soa": {
+        "expire": "604800",
+        "minimum": "30",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "staticDnsEntries": [
+        {
+          "name": "mm",
+          "value": "10.20.30.42",
+          "type": "A",
+          "ttl": "7200"
+        },
+        {
+          "name": "mm-cname",
+          "value": "mm.steering-test-1.thecdn.example.com.",
+          "type": "CNAME",
+          "ttl": "7200"
+        }
+      ]
+    },
+    "steering-target-2": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "bypassDestination": {
+        "HTTP": {
+          "port": "80",
+          "fqdn": "steering-target-2.overflowcdn.net"
+        }
+      },
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "steering-target-2.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "tr",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.steering-target-2\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": "false",
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "30",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false"
+    },
+    "steering-target-1": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "steering-target-1.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "tr",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.steering-target-1\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        },
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.steering-target-1-b-b\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": "false",
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false"
+    },
+    "policy-anonymous": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "policy-anonymous.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.policy-anonymous\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": false,
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "anonymousBlockingEnabled": true
+    },
+    "ds-geoblock-exclude": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "ds-geoblock-exclude.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.ds-geoblock-exclude\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": true,
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "anonymousBlockingEnabled": false
+    },
+    "ds-geoblock-include": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "ds-geoblock-include.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.ds-geoblock-include\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": true,
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "anonymousBlockingEnabled": false
+    },
+    "ds-geoblock-redirect-https": {
+      "sslEnabled": "false",
+      "protocol": {
+        "acceptHttp": "true",
+        "acceptHttps": "false",
+        "redirectToHttps": "false"
+      },
+      "requestHeaders": [
+        "User-Agent",
+        "MyHeader",
+        "Date"
+      ],
+      "dispersion": {
+        "limit": 1,
+        "shuffled": false
+      },
+      "domains": [
+        "ds-geoblock-redirect-https.thecdn.example.com"
+      ],
+      "coverageZoneOnly": "false",
+      "routingName": "cdn",
+      "matchsets": [
+        {
+          "protocol": "HTTP",
+          "matchlist": [
+            {
+              "regex": ".*\\.ds-geoblock-redirect-https\\..*",
+              "match-type": "HOST"
+            }
+          ]
+        }
+      ],
+      "regionalGeoBlocking": true,
+      "ttls": {
+        "AAAA": "3600",
+        "SOA": "7200",
+        "A": "3600",
+        "NS": "3600"
+      },
+      "missLocation": {
+        "long": "-87.627778",
+        "lat": "41.881944"
+      },
+      "soa": {
+        "expire": "604800",
+        "minimum": "3 0",
+        "admin": "operations@thecdn.example.com",
+        "retry": "7200",
+        "refresh": "28800"
+      },
+      "geolocationProvider": "maxmindGeolocationService",
+      "ttl": "3600",
+      "ip6RoutingEnabled": "false",
+      "anonymousBlockingEnabled": false
+    }
+  },
+  "stats": {
+    "date": 1465084800
+  },
+  "edgeLocations": {
+    "location-0": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -107.48025,
+      "latitude": 40.1178
+    },
+    "location-1": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -121.0,
+      "latitude": 49.0
+    },
+    "location-2": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -111.0,
+      "latitude": 49.0
+    },
+    "location-3": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -101.0,
+      "latitude": 49.0
+    },
+    "location-4": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -91.0,
+      "latitude": 49.0
+    },
+    "location-7": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -66.0,
+      "latitude": 36.0
+    },
+    "location-8": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -76.0,
+      "latitude": 36.0
+    },
+    "location-9": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -86.0,
+      "latitude": 36.0
+    },
+    "location-csd": {
+      "localizationMethods": [
+        "CZ",
+        "DEEP_CZ",
+        "GEO"
+      ],
+      "longitude": -87.0,
+      "latitude": 37.0
+    }
+  },
+  "trafficRouterLocations": {
+    "location-0": {
+      "longitude": -84.0,
+      "latitude": 33.0
+    },
+    "location-9": {
+      "longitude": -87.0,
+      "latitude": 41.0
+    }
+  },
+  "config": {
+    "domain_name": "thecdn.example.com"
+  }
+}

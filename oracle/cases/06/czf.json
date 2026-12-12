@@ -1,0 +1,9 @@
+{
+  "coverageZones": {
+    "location-0": {
+      "network": [
+        "12.34.56.0/24"
+      ]
+    }
+  }
+}

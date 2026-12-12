@@ -1,0 +1,498 @@
+{
+  "java_commit" : "8fcb7f61523653d7c7c58b39b158bbd7e631ebe4",
+  "java_runtime" : "11.0.33.1+1",
+  "inputs" : {
+    "regular" : {
+      "coverageZones" : {
+        "outer" : {
+          "network" : [ "192.0.2.0/24" ],
+          "coordinates" : {
+            "latitude" : 40,
+            "longitude" : -100
+          }
+        },
+        "inner" : {
+          "network" : [ "192.0.2.64/26" ],
+          "coordinates" : {
+            "latitude" : 41,
+            "longitude" : -101
+          }
+        },
+        "v6-outer" : {
+          "network6" : [ "2001:db8:1::/48" ],
+          "coordinates" : {
+            "latitude" : 42,
+            "longitude" : -102
+          }
+        },
+        "v6-inner" : {
+          "network6" : [ "2001:db8:1:abcd::/64" ],
+          "coordinates" : {
+            "latitude" : 43,
+            "longitude" : -103
+          }
+        },
+        "primary" : {
+          "network" : [ "198.51.100.0/26" ]
+        },
+        "suppressed" : {
+          "network" : [ "198.51.100.64/26" ]
+        },
+        "capability" : {
+          "network" : [ "198.51.100.128/26" ]
+        }
+      }
+    },
+    "deep" : {
+      "deepCoverageZones" : {
+        "empty" : {
+          "network" : [ "192.0.2.64/27" ],
+          "caches" : [ ]
+        },
+        "present" : {
+          "network" : [ "192.0.2.96/27" ],
+          "coordinates" : {
+            "latitude" : 48,
+            "longitude" : -108
+          },
+          "caches" : [ "deep-cache" ]
+        },
+        "missing-list" : {
+          "network" : [ "192.0.2.128/27" ]
+        }
+      }
+    }
+  },
+  "prefixes" : [ {
+    "case" : "ipv4-before-inner",
+    "input" : "192.0.2.63",
+    "table" : "regular",
+    "location" : "outer",
+    "prefix" : "192.0.2.0/24",
+    "coordinates" : {
+      "latitude" : 40.0,
+      "longitude" : -100.0
+    }
+  }, {
+    "case" : "ipv4-first-inner",
+    "input" : "192.0.2.64",
+    "table" : "regular",
+    "location" : "inner",
+    "prefix" : "192.0.2.64/26",
+    "coordinates" : {
+      "latitude" : 41.0,
+      "longitude" : -101.0
+    }
+  }, {
+    "case" : "ipv4-last-inner",
+    "input" : "192.0.2.127",
+    "table" : "regular",
+    "location" : "inner",
+    "prefix" : "192.0.2.64/26",
+    "coordinates" : {
+      "latitude" : 41.0,
+      "longitude" : -101.0
+    }
+  }, {
+    "case" : "ipv4-after-inner",
+    "input" : "192.0.2.128",
+    "table" : "regular",
+    "location" : "outer",
+    "prefix" : "192.0.2.0/24",
+    "coordinates" : {
+      "latitude" : 40.0,
+      "longitude" : -100.0
+    }
+  }, {
+    "case" : "ipv4-miss",
+    "input" : "203.0.113.1",
+    "table" : "regular",
+    "location" : null,
+    "prefix" : null,
+    "coordinates" : null
+  }, {
+    "case" : "ipv6-before-inner",
+    "input" : "2001:db8:1:abcc:ffff:ffff:ffff:ffff",
+    "table" : "regular",
+    "location" : "v6-outer",
+    "prefix" : "2001:db8:1:0:0:0:0:0/48",
+    "coordinates" : {
+      "latitude" : 42.0,
+      "longitude" : -102.0
+    }
+  }, {
+    "case" : "ipv6-first-inner",
+    "input" : "2001:db8:1:abcd::",
+    "table" : "regular",
+    "location" : "v6-inner",
+    "prefix" : "2001:db8:1:abcd:0:0:0:0/64",
+    "coordinates" : {
+      "latitude" : 43.0,
+      "longitude" : -103.0
+    }
+  }, {
+    "case" : "ipv6-last-inner",
+    "input" : "2001:db8:1:abcd:ffff:ffff:ffff:ffff",
+    "table" : "regular",
+    "location" : "v6-inner",
+    "prefix" : "2001:db8:1:abcd:0:0:0:0/64",
+    "coordinates" : {
+      "latitude" : 43.0,
+      "longitude" : -103.0
+    }
+  }, {
+    "case" : "ipv6-after-inner",
+    "input" : "2001:db8:1:abce::",
+    "table" : "regular",
+    "location" : "v6-outer",
+    "prefix" : "2001:db8:1:0:0:0:0:0/48",
+    "coordinates" : {
+      "latitude" : 42.0,
+      "longitude" : -102.0
+    }
+  }, {
+    "case" : "ipv6-miss",
+    "input" : "2001:db8:2::1",
+    "table" : "regular",
+    "location" : null,
+    "prefix" : null,
+    "coordinates" : null
+  }, {
+    "case" : "deep-empty-prefix",
+    "input" : "192.0.2.64",
+    "table" : "deep",
+    "location" : "empty",
+    "prefix" : "192.0.2.64/27",
+    "coordinates" : null
+  }, {
+    "case" : "deep-present-prefix",
+    "input" : "192.0.2.96",
+    "table" : "deep",
+    "location" : "present",
+    "prefix" : "192.0.2.96/27",
+    "coordinates" : {
+      "latitude" : 48.0,
+      "longitude" : -108.0
+    }
+  }, {
+    "case" : "deep-prefix-without-cache-field",
+    "input" : "192.0.2.128",
+    "table" : "deep",
+    "location" : "missing-list",
+    "prefix" : "192.0.2.128/27",
+    "coordinates" : null
+  }, {
+    "case" : "deep-miss",
+    "input" : "203.0.113.1",
+    "table" : "deep",
+    "location" : null,
+    "prefix" : null,
+    "coordinates" : null
+  }, {
+    "case" : "ipv4-explicit-default",
+    "input" : "203.0.113.1",
+    "table" : "defaultInput",
+    "location" : "default4",
+    "prefix" : "0.0.0.0/0",
+    "coordinates" : null
+  }, {
+    "case" : "ipv6-explicit-default",
+    "input" : "2001:db8:2::1",
+    "table" : "defaultInput",
+    "location" : "default6",
+    "prefix" : "0:0:0:0:0:0:0:0/0",
+    "coordinates" : null
+  } ],
+  "defaultInput" : {
+    "coverageZones" : {
+      "default4" : {
+        "network" : [ "0.0.0.0/0" ]
+      },
+      "default6" : {
+        "network6" : [ "::/0" ]
+      }
+    }
+  },
+  "selections" : [ {
+    "case" : "regular-v4",
+    "client" : "192.0.2.64",
+    "service" : "general",
+    "deep" : false,
+    "continueGeo" : true,
+    "providerCalls" : 0,
+    "location" : "inner",
+    "source" : "CZ",
+    "backup" : false,
+    "coordinates" : {
+      "latitude" : 41.0,
+      "longitude" : -101.0
+    },
+    "candidates" : [ "inner-v4" ],
+    "candidateAddresses" : {
+      "inner-v4" : "192.0.2.2"
+    }
+  }, {
+    "case" : "regular-v6",
+    "client" : "2001:db8:1:abcd::1",
+    "service" : "general",
+    "deep" : false,
+    "continueGeo" : true,
+    "providerCalls" : 0,
+    "location" : "v6-inner",
+    "source" : "CZ",
+    "backup" : false,
+    "coordinates" : {
+      "latitude" : 43.0,
+      "longitude" : -103.0
+    },
+    "candidates" : [ "v6-inner-cache" ],
+    "candidateAddresses" : {
+      "v6-inner-cache" : "2001:db8:ffff:0:0:0:0:8"
+    }
+  }, {
+    "case" : "deep-empty-regular",
+    "client" : "192.0.2.64",
+    "service" : "deep",
+    "deep" : true,
+    "continueGeo" : true,
+    "providerCalls" : 0,
+    "location" : "inner",
+    "source" : "CZ",
+    "backup" : false,
+    "coordinates" : {
+      "latitude" : 41.0,
+      "longitude" : -101.0
+    },
+    "candidates" : [ "inner-v4", "inner-no-cap" ],
+    "candidateAddresses" : {
+      "inner-v4" : "192.0.2.2",
+      "inner-no-cap" : "192.0.2.5"
+    },
+    "deepMatched" : "empty",
+    "deepEligibleLocation" : null
+  }, {
+    "case" : "deep-present",
+    "client" : "192.0.2.96",
+    "service" : "deep",
+    "deep" : true,
+    "continueGeo" : true,
+    "providerCalls" : 0,
+    "location" : "deep.present",
+    "source" : "DEEP_CZ",
+    "backup" : false,
+    "coordinates" : {
+      "latitude" : 48.0,
+      "longitude" : -108.0
+    },
+    "candidates" : [ "deep-cache" ],
+    "candidateAddresses" : {
+      "deep-cache" : "192.0.2.11"
+    },
+    "deepMatched" : "present",
+    "deepEligibleLocation" : "deep.present"
+  }, {
+    "case" : "deep-absent-list-regular",
+    "client" : "192.0.2.128",
+    "service" : "deep",
+    "deep" : true,
+    "continueGeo" : true,
+    "providerCalls" : 0,
+    "location" : "outer",
+    "source" : "CZ",
+    "backup" : false,
+    "coordinates" : {
+      "latitude" : 40.0,
+      "longitude" : -100.0
+    },
+    "candidates" : [ "outer-cache" ],
+    "candidateAddresses" : {
+      "outer-cache" : "192.0.2.1"
+    },
+    "deepMatched" : "missing-list",
+    "deepEligibleLocation" : null
+  }, {
+    "case" : "backup-available",
+    "client" : "198.51.100.1",
+    "service" : "general",
+    "deep" : false,
+    "continueGeo" : true,
+    "providerCalls" : 0,
+    "location" : "backup-good",
+    "source" : "CZ",
+    "backup" : true,
+    "coordinates" : {
+      "latitude" : 47.0,
+      "longitude" : -107.0
+    },
+    "candidates" : [ "backup-good-cache" ],
+    "candidateAddresses" : {
+      "backup-good-cache" : "192.0.2.10"
+    },
+    "backupChecks" : [ {
+      "location" : "not-configured",
+      "supporting" : null
+    }, {
+      "location" : "backup-down",
+      "supporting" : [ ]
+    }, {
+      "location" : "backup-good",
+      "supporting" : [ "backup-good-cache" ]
+    } ]
+  }, {
+    "case" : "geo-suppressed",
+    "client" : "198.51.100.65",
+    "service" : "general",
+    "deep" : false,
+    "continueGeo" : false,
+    "providerCalls" : 0,
+    "location" : null,
+    "source" : null,
+    "backup" : false,
+    "coordinates" : null,
+    "candidates" : null,
+    "backupChecks" : [ {
+      "location" : "not-configured",
+      "supporting" : null
+    }, {
+      "location" : "backup-down",
+      "supporting" : [ ]
+    } ]
+  }, {
+    "case" : "topology-capability",
+    "client" : "198.51.100.129",
+    "service" : "caps",
+    "deep" : false,
+    "continueGeo" : true,
+    "providerCalls" : 0,
+    "location" : "capability",
+    "source" : "CZ",
+    "backup" : false,
+    "coordinates" : {
+      "latitude" : 50.0,
+      "longitude" : -109.0
+    },
+    "candidates" : [ "cap-match" ],
+    "candidateAddresses" : {
+      "cap-match" : "192.0.2.15"
+    }
+  }, {
+    "case" : "geo-tie",
+    "client" : "203.0.113.1",
+    "service" : "general",
+    "deep" : false,
+    "continueGeo" : true,
+    "providerCalls" : 1,
+    "location" : "geo-z",
+    "source" : "GEO",
+    "backup" : false,
+    "coordinates" : {
+      "latitude" : 10.0,
+      "longitude" : 10.0
+    },
+    "candidates" : [ "geo-z-cache" ],
+    "candidateAddresses" : {
+      "geo-z-cache" : "192.0.2.13"
+    }
+  }, {
+    "case" : "geo-tie-first-cache-down",
+    "client" : "203.0.113.1",
+    "service" : "general",
+    "deep" : false,
+    "continueGeo" : true,
+    "providerCalls" : 1,
+    "location" : "geo-a",
+    "source" : "GEO",
+    "backup" : false,
+    "coordinates" : {
+      "latitude" : 10.0,
+      "longitude" : 10.0
+    },
+    "candidates" : [ "geo-a-cache" ],
+    "candidateAddresses" : {
+      "geo-a-cache" : "192.0.2.12"
+    }
+  } ],
+  "eligibility" : [ {
+    "family" : "IPV4ONLY",
+    "service" : "general",
+    "location" : "inner",
+    "considered" : [ "inner-v4", "inner-v6", "inner-down", "inner-no-cap", "inner-unassigned" ],
+    "supporting" : [ "inner-v4" ]
+  }, {
+    "family" : "IPV6ONLY",
+    "service" : "general",
+    "location" : "inner",
+    "considered" : [ "inner-v4", "inner-v6", "inner-down", "inner-no-cap", "inner-unassigned" ],
+    "supporting" : [ "inner-v6" ]
+  } ],
+  "topologyCapability" : [ {
+    "cache" : "cap-match",
+    "hasRequiredCapabilities" : true,
+    "assigned" : true
+  }, {
+    "cache" : "cap-miss",
+    "hasRequiredCapabilities" : false,
+    "assigned" : false
+  } ],
+  "explicitCapability" : {
+    "cache" : "inner-no-cap",
+    "hasRequiredCapabilities" : false,
+    "assigned" : true,
+    "selection" : {
+      "case" : "explicit-capability",
+      "client" : "192.0.2.64",
+      "service" : "explicit-caps",
+      "deep" : false,
+      "continueGeo" : true,
+      "providerCalls" : 0,
+      "location" : "inner",
+      "source" : "CZ",
+      "backup" : false,
+      "coordinates" : {
+        "latitude" : 41.0,
+        "longitude" : -101.0
+      },
+      "candidates" : [ "inner-no-cap" ],
+      "candidateAddresses" : {
+        "inner-no-cap" : "192.0.2.5"
+      }
+    }
+  },
+  "geoOrder" : {
+    "providerInput" : "203.0.113.1",
+    "providerCoordinates" : {
+      "latitude" : 10.0,
+      "longitude" : 10.0
+    },
+    "cacheRegisterOrder" : [ "geo-z", "v6-inner", "outer", "deep-origin", "inner", "backup-good", "v6-outer", "geo-far", "backup-down", "suppressed", "primary", "capability", "geo-a" ],
+    "orderedLocations" : [ "geo-z", "geo-a", "geo-far", "outer", "inner", "v6-outer", "v6-inner", "primary", "suppressed", "capability", "backup-down", "backup-good", "deep-origin" ],
+    "tieComparison" : 0,
+    "fallbackHealthOverride" : {
+      "cache" : "geo-z-cache",
+      "isAvailable" : false
+    }
+  },
+  "refresh" : {
+    "invalidCoverage" : {
+      "coverageZones" : {
+        "bad" : {
+          "network" : [ "192.0.2.0/255" ]
+        }
+      }
+    },
+    "invalidCoverageAccepted" : false,
+    "retainedCoverageInstance" : true,
+    "retainedCoverageLocation" : "inner",
+    "maxmindInitialized" : true,
+    "invalidMaxmindAccepted" : false,
+    "maxmindInvalidCandidateVerified" : true,
+    "maxmindProbeAddress" : "81.2.69.160",
+    "maxmindProbeCoordinates" : {
+      "latitude" : 53.0,
+      "longitude" : -1.1333
+    },
+    "maxmindProbeRetained" : true,
+    "maxmindFileRetained" : true,
+    "maxmindRejectedCandidateRemoved" : true
+  }
+}

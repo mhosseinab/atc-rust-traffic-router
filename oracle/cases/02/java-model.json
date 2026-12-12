@@ -1,0 +1,1563 @@
+{
+  "fixtures" : [ {
+    "counts" : {
+      "caches" : 24,
+      "delivery_services" : 24,
+      "fqdns" : 48,
+      "locations" : 9,
+      "matchers" : 26
+    },
+    "decisions" : [ {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 24,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 24,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "tr.unknown.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "TR.HTTP-ONLY-TEST.THECDN.EXAMPLE.COM",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 24,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com.",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 24,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com:80",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    } ],
+    "fixture" : "CrConfig.json",
+    "matchers" : [ {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-only-test\\..*"
+      } ],
+      "index" : 0,
+      "service" : "https-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-test-1\\..*"
+      } ],
+      "index" : 1,
+      "service" : "client-steering-test-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-test-2\\..*"
+      } ],
+      "index" : 2,
+      "service" : "client-steering-test-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-diversity-test\\..*"
+      } ],
+      "index" : 3,
+      "service" : "client-steering-diversity-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-1\\..*"
+      } ],
+      "index" : 4,
+      "service" : "csd-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-2\\..*"
+      } ],
+      "index" : 5,
+      "service" : "csd-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-3\\..*"
+      } ],
+      "index" : 6,
+      "service" : "csd-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-4\\..*"
+      } ],
+      "index" : 7,
+      "service" : "csd-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-5\\..*"
+      } ],
+      "index" : 8,
+      "service" : "csd-target-5"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-target-1\\..*"
+      } ],
+      "index" : 9,
+      "service" : "client-steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-target-2\\..*"
+      } ],
+      "index" : 10,
+      "service" : "client-steering-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-target-3\\..*"
+      } ],
+      "index" : 11,
+      "service" : "client-steering-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-target-4\\..*"
+      } ],
+      "index" : 12,
+      "service" : "client-steering-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-test-1\\..*"
+      } ],
+      "index" : 13,
+      "service" : "steering-test-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-2\\..*"
+      } ],
+      "index" : 14,
+      "service" : "steering-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)test\\..*"
+      } ],
+      "index" : 15,
+      "service" : "steering-test-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)federation-test\\..*"
+      } ],
+      "index" : 16,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.dee-ehs-06\\..*"
+      } ],
+      "index" : 17,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-1\\..*"
+      } ],
+      "index" : 18,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.steering-target-1-b-b\\..*"
+      } ],
+      "index" : 19,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-4\\..*"
+      } ],
+      "index" : 20,
+      "service" : "steering-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-3\\..*"
+      } ],
+      "index" : 21,
+      "service" : "steering-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-and-https-test\\..*"
+      } ],
+      "index" : 22,
+      "service" : "http-and-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-to-https-test\\..*"
+      } ],
+      "index" : 23,
+      "service" : "http-to-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-only-test\\..*"
+      } ],
+      "index" : 24,
+      "service" : "http-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)dns-test\\..*"
+      } ],
+      "index" : 25,
+      "service" : "dns-test"
+    } ],
+    "sha256" : "5a6c169e2144adcc6ce9f24e206234eeb3585eb79b6de89dd8e318a664982e84"
+  }, {
+    "counts" : {
+      "caches" : 24,
+      "delivery_services" : 13,
+      "fqdns" : 26,
+      "locations" : 8,
+      "matchers" : 15
+    },
+    "decisions" : [ {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 13,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 13,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "tr.unknown.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "TR.HTTP-ONLY-TEST.THECDN.EXAMPLE.COM",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 13,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com.",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 13,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com:80",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    } ],
+    "fixture" : "CrConfig2.json",
+    "matchers" : [ {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-only-test\\..*"
+      } ],
+      "index" : 0,
+      "service" : "https-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-test-1\\..*"
+      } ],
+      "index" : 1,
+      "service" : "steering-test-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-2\\..*"
+      } ],
+      "index" : 2,
+      "service" : "steering-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)test\\..*"
+      } ],
+      "index" : 3,
+      "service" : "steering-test-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)federation-test\\..*"
+      } ],
+      "index" : 4,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.dee-ehs-06\\..*"
+      } ],
+      "index" : 5,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-1\\..*"
+      } ],
+      "index" : 6,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.steering-target-1-b-b\\..*"
+      } ],
+      "index" : 7,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-4\\..*"
+      } ],
+      "index" : 8,
+      "service" : "steering-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-3\\..*"
+      } ],
+      "index" : 9,
+      "service" : "steering-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-nocert\\..*"
+      } ],
+      "index" : 10,
+      "service" : "https-nocert"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-and-https-test\\..*"
+      } ],
+      "index" : 11,
+      "service" : "http-and-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-to-https-test\\..*"
+      } ],
+      "index" : 12,
+      "service" : "http-to-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-only-test\\..*"
+      } ],
+      "index" : 13,
+      "service" : "http-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-only-test\\..*"
+      } ],
+      "index" : 14,
+      "service" : "https-dns-test"
+    } ],
+    "sha256" : "874de4d125a2e95f65dc972ac5e3668f2f743d3f3bd54d1313e09d1b96e66124"
+  }, {
+    "counts" : {
+      "caches" : 24,
+      "delivery_services" : 13,
+      "fqdns" : 26,
+      "locations" : 8,
+      "matchers" : 15
+    },
+    "decisions" : [ {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 13,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 13,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "tr.unknown.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "TR.HTTP-ONLY-TEST.THECDN.EXAMPLE.COM",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 13,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com.",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 13,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com:80",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    } ],
+    "fixture" : "CrConfig3.json",
+    "matchers" : [ {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-only-test\\..*"
+      } ],
+      "index" : 0,
+      "service" : "https-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-test-1\\..*"
+      } ],
+      "index" : 1,
+      "service" : "steering-test-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-2\\..*"
+      } ],
+      "index" : 2,
+      "service" : "steering-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)test\\..*"
+      } ],
+      "index" : 3,
+      "service" : "steering-test-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)federation-test\\..*"
+      } ],
+      "index" : 4,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.dee-ehs-06\\..*"
+      } ],
+      "index" : 5,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-1\\..*"
+      } ],
+      "index" : 6,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.steering-target-1-b-b\\..*"
+      } ],
+      "index" : 7,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-4\\..*"
+      } ],
+      "index" : 8,
+      "service" : "steering-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-3\\..*"
+      } ],
+      "index" : 9,
+      "service" : "steering-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-nocert\\..*"
+      } ],
+      "index" : 10,
+      "service" : "https-nocert"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-and-https-test\\..*"
+      } ],
+      "index" : 11,
+      "service" : "http-and-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-to-https-test\\..*"
+      } ],
+      "index" : 12,
+      "service" : "http-to-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-only-test\\..*"
+      } ],
+      "index" : 13,
+      "service" : "http-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-dns-test\\..*"
+      } ],
+      "index" : 14,
+      "service" : "https-dns-test"
+    } ],
+    "sha256" : "cda95ea0d653af4b57a5943e0f51989193f4fd381281ec0bca80c7aa2213a891"
+  }, {
+    "counts" : {
+      "caches" : 24,
+      "delivery_services" : 14,
+      "fqdns" : 28,
+      "locations" : 8,
+      "matchers" : 16
+    },
+    "decisions" : [ {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 14,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 14,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "tr.unknown.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "TR.HTTP-ONLY-TEST.THECDN.EXAMPLE.COM",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 14,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com.",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 14,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com:80",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    } ],
+    "fixture" : "CrConfig4.json",
+    "matchers" : [ {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-only-test\\..*"
+      } ],
+      "index" : 0,
+      "service" : "https-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-test-1\\..*"
+      } ],
+      "index" : 1,
+      "service" : "steering-test-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-2\\..*"
+      } ],
+      "index" : 2,
+      "service" : "steering-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)test\\..*"
+      } ],
+      "index" : 3,
+      "service" : "steering-test-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)federation-test\\..*"
+      } ],
+      "index" : 4,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.dee-ehs-06\\..*"
+      } ],
+      "index" : 5,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-1\\..*"
+      } ],
+      "index" : 6,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.steering-target-1-b-b\\..*"
+      } ],
+      "index" : 7,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-4\\..*"
+      } ],
+      "index" : 8,
+      "service" : "steering-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-3\\..*"
+      } ],
+      "index" : 9,
+      "service" : "steering-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-nocert\\..*"
+      } ],
+      "index" : 10,
+      "service" : "https-nocert"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-additional\\..*"
+      } ],
+      "index" : 11,
+      "service" : "https-additional"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-and-https-test\\..*"
+      } ],
+      "index" : 12,
+      "service" : "http-and-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-to-https-test\\..*"
+      } ],
+      "index" : 13,
+      "service" : "http-to-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-only-test\\..*"
+      } ],
+      "index" : 14,
+      "service" : "http-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-dns-test\\..*"
+      } ],
+      "index" : 15,
+      "service" : "https-dns-test"
+    } ],
+    "sha256" : "a41d9decd8d7996abddce89d07e37af64879b1a4402b8f6e749b6e0f750620b7"
+  }, {
+    "counts" : {
+      "caches" : 24,
+      "delivery_services" : 24,
+      "fqdns" : 48,
+      "locations" : 9,
+      "matchers" : 26
+    },
+    "decisions" : [ {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 24,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 24,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "http-only-test.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "tr.unknown.bar",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "TR.HTTP-ONLY-TEST.THECDN.EXAMPLE.COM",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 24,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com.",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    }, {
+      "matcher_index" : 24,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "tr.http-only-test.thecdn.example.com:80",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "http-only-test"
+    } ],
+    "fixture" : "CrConfig5.json",
+    "matchers" : [ {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)https-only-test\\..*"
+      } ],
+      "index" : 0,
+      "service" : "https-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-test-1\\..*"
+      } ],
+      "index" : 1,
+      "service" : "client-steering-test-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-test-2\\..*"
+      } ],
+      "index" : 2,
+      "service" : "client-steering-test-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-diversity-test\\..*"
+      } ],
+      "index" : 3,
+      "service" : "client-steering-diversity-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-1\\..*"
+      } ],
+      "index" : 4,
+      "service" : "csd-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-2\\..*"
+      } ],
+      "index" : 5,
+      "service" : "csd-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-3\\..*"
+      } ],
+      "index" : 6,
+      "service" : "csd-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-4\\..*"
+      } ],
+      "index" : 7,
+      "service" : "csd-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)csd-target-5\\..*"
+      } ],
+      "index" : 8,
+      "service" : "csd-target-5"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-target-1\\..*"
+      } ],
+      "index" : 9,
+      "service" : "client-steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-target-2\\..*"
+      } ],
+      "index" : 10,
+      "service" : "client-steering-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-target-3\\..*"
+      } ],
+      "index" : 11,
+      "service" : "client-steering-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)client-steering-target-4\\..*"
+      } ],
+      "index" : 12,
+      "service" : "client-steering-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-test-1\\..*"
+      } ],
+      "index" : 13,
+      "service" : "steering-test-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-2\\..*"
+      } ],
+      "index" : 14,
+      "service" : "steering-target-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)test\\..*"
+      } ],
+      "index" : 15,
+      "service" : "steering-test-2"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)federation-test\\..*"
+      } ],
+      "index" : 16,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.dee-ehs-06\\..*"
+      } ],
+      "index" : 17,
+      "service" : "federation-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-1\\..*"
+      } ],
+      "index" : 18,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : ".*\\.steering-target-1-b-b\\..*"
+      } ],
+      "index" : 19,
+      "service" : "steering-target-1"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-4\\..*"
+      } ],
+      "index" : 20,
+      "service" : "steering-target-4"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)steering-target-3\\..*"
+      } ],
+      "index" : 21,
+      "service" : "steering-target-3"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-and-https-test\\..*"
+      } ],
+      "index" : 22,
+      "service" : "http-and-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-to-https-test\\..*"
+      } ],
+      "index" : 23,
+      "service" : "http-to-https-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)http-only-test\\..*"
+      } ],
+      "index" : 24,
+      "service" : "http-only-test"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)dns-test\\..*"
+      } ],
+      "index" : 25,
+      "service" : "dns-test"
+    } ],
+    "sha256" : "80146cd07b2426515faada20e26aabb26ba6dae09c420b85281b9f6736e58555"
+  } ],
+  "java_commit" : "8fcb7f61523653d7c7c58b39b158bbd7e631ebe4",
+  "java_runtime" : "11.0.33.1+1",
+  "locale" : "en-US",
+  "pattern_probes" : [ {
+    "accepted" : true,
+    "expression" : "k",
+    "input" : "K",
+    "matches" : true
+  }, {
+    "accepted" : true,
+    "expression" : "k",
+    "input" : "K",
+    "matches" : false
+  }, {
+    "accepted" : false,
+    "expression" : "é",
+    "input" : "é",
+    "java_error" : "No match found"
+  }, {
+    "accepted" : false,
+    "expression" : "é",
+    "input" : "É",
+    "java_error" : "No match found"
+  }, {
+    "accepted" : true,
+    "expression" : "a.b",
+    "input" : "a b",
+    "matches" : false
+  }, {
+    "accepted" : true,
+    "expression" : "a.b",
+    "input" : "a\uD83D\uDE00b",
+    "matches" : true
+  }, {
+    "accepted" : true,
+    "expression" : "movie(?=x)x",
+    "input" : "moviex",
+    "matches" : true
+  }, {
+    "accepted" : true,
+    "expression" : "(ab)\\1",
+    "input" : "abab",
+    "matches" : true
+  } ],
+  "synthetic" : {
+    "coercion" : {
+      "missing_capability_matches" : false,
+      "missing_opt_boolean" : true,
+      "missing_opt_int" : 9,
+      "null_opt_boolean" : true,
+      "null_opt_int" : 9,
+      "unknown_capabilities" : [ "unknown-feature" ],
+      "unknown_capability_matches" : true,
+      "zero_opt_boolean" : false,
+      "zero_opt_int" : 0
+    },
+    "config" : {
+      "config" : { },
+      "stats" : {
+        "date" : 1
+      },
+      "contentRouters" : { },
+      "monitors" : { },
+      "trafficRouterLocations" : { },
+      "edgeLocations" : {
+        "edge" : {
+          "latitude" : 0,
+          "longitude" : 0
+        }
+      },
+      "contentServers" : {
+        "cache" : {
+          "locationId" : "edge",
+          "fqdn" : "cache.invalid",
+          "port" : 80,
+          "ip" : "127.0.0.1",
+          "capabilities" : [ "unknown-feature" ]
+        }
+      },
+      "deliveryServices" : {
+        "broad" : {
+          "routingName" : "tr",
+          "domains" : [ "broad.invalid" ],
+          "coverageZoneOnly" : false,
+          "matchsets" : [ {
+            "protocol" : "HTTP",
+            "matchlist" : [ {
+              "match-type" : "HOST",
+              "regex" : ".*\\.video\\.invalid",
+              "target" : ""
+            } ]
+          } ]
+        },
+        "exact" : {
+          "routingName" : "tr",
+          "domains" : [ "video.invalid" ],
+          "coverageZoneOnly" : false,
+          "matchsets" : [ {
+            "protocol" : "HTTP",
+            "matchlist" : [ {
+              "match-type" : "HOST",
+              "regex" : "exact-miss\\.invalid",
+              "target" : ""
+            } ]
+          } ]
+        },
+        "overlap-first" : {
+          "routingName" : "tr",
+          "domains" : [ "first.invalid" ],
+          "coverageZoneOnly" : false,
+          "matchsets" : [ {
+            "protocol" : "HTTP",
+            "matchlist" : [ {
+              "match-type" : "HOST",
+              "regex" : "overlap\\.invalid",
+              "target" : ""
+            } ]
+          } ]
+        },
+        "overlap-second" : {
+          "routingName" : "tr",
+          "domains" : [ "second.invalid" ],
+          "coverageZoneOnly" : false,
+          "matchsets" : [ {
+            "protocol" : "HTTP",
+            "matchlist" : [ {
+              "match-type" : "HOST",
+              "regex" : "overlap\\.invalid",
+              "target" : ""
+            } ]
+          } ]
+        },
+        "header-and-path" : {
+          "routingName" : "tr",
+          "domains" : [ "combo.invalid" ],
+          "coverageZoneOnly" : false,
+          "matchsets" : [ {
+            "protocol" : "HTTP",
+            "matchlist" : [ {
+              "match-type" : "HOST",
+              "regex" : "header\\.invalid",
+              "target" : ""
+            }, {
+              "match-type" : "HEADER",
+              "regex" : "yes",
+              "target" : "x-test"
+            }, {
+              "match-type" : "PATH",
+              "regex" : "/movie",
+              "target" : ""
+            } ]
+          } ]
+        },
+        "required" : {
+          "routingName" : "tr",
+          "domains" : [ "required.invalid" ],
+          "coverageZoneOnly" : false,
+          "matchsets" : [ {
+            "protocol" : "HTTP",
+            "matchlist" : [ {
+              "match-type" : "HOST",
+              "regex" : "required.invalid",
+              "target" : ""
+            } ]
+          } ],
+          "requiredCapabilities" : [ "unknown-feature" ],
+          "topology" : "local"
+        },
+        "empty" : {
+          "routingName" : "tr",
+          "domains" : [ "empty.invalid" ],
+          "coverageZoneOnly" : false,
+          "matchsets" : [ {
+            "protocol" : "HTTP",
+            "matchlist" : [ ]
+          } ]
+        },
+        "after-empty" : {
+          "routingName" : "tr",
+          "domains" : [ "after.invalid" ],
+          "coverageZoneOnly" : false,
+          "matchsets" : [ {
+            "protocol" : "HTTP",
+            "matchlist" : [ {
+              "match-type" : "HOST",
+              "regex" : "after\\.invalid",
+              "target" : ""
+            } ]
+          } ]
+        }
+      },
+      "topologies" : {
+        "local" : {
+          "nodes" : [ "edge" ]
+        }
+      }
+    },
+    "counts" : {
+      "caches" : 1,
+      "delivery_services" : 8,
+      "fqdns" : 16,
+      "locations" : 1,
+      "matchers" : 7
+    },
+    "decisions" : [ {
+      "matcher_index" : null,
+      "reason" : "fqdn",
+      "request" : {
+        "host" : "tr.video.invalid",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "exact"
+    }, {
+      "matcher_index" : 0,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "x.video.invalid",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "broad"
+    }, {
+      "matcher_index" : 2,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "overlap.invalid",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : "overlap-first"
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "empty.invalid",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "after.invalid",
+        "http" : {
+          "headers" : { },
+          "path" : "/",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : 4,
+      "reason" : "matcher",
+      "request" : {
+        "host" : "header.invalid",
+        "http" : {
+          "headers" : {
+            "x-test" : "yes"
+          },
+          "path" : "/movie",
+          "query" : null
+        }
+      },
+      "service" : "header-and-path"
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "header.invalid",
+        "http" : {
+          "headers" : { },
+          "path" : "/movie",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "header.invalid",
+        "http" : {
+          "headers" : {
+            "x-test" : "yes"
+          },
+          "path" : "/prefix/movie",
+          "query" : null
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "header.invalid",
+        "http" : {
+          "headers" : {
+            "x-test" : "yes"
+          },
+          "path" : "/movie",
+          "query" : ""
+        }
+      },
+      "service" : null
+    }, {
+      "matcher_index" : null,
+      "reason" : "no-match",
+      "request" : {
+        "host" : "header.invalid",
+        "http" : {
+          "headers" : {
+            "x-test" : "yes"
+          },
+          "path" : "/movie",
+          "query" : "a=1"
+        }
+      },
+      "service" : null
+    } ],
+    "matchers" : [ {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "(.*\\.|^)video\\.invalid"
+      } ],
+      "index" : 0,
+      "service" : "broad"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "exact-miss\\.invalid"
+      } ],
+      "index" : 1,
+      "service" : "exact"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "overlap\\.invalid"
+      } ],
+      "index" : 2,
+      "service" : "overlap-first"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "overlap\\.invalid"
+      } ],
+      "index" : 3,
+      "service" : "overlap-second"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "header\\.invalid"
+      }, {
+        "header" : "x-test",
+        "kind" : "HEADER",
+        "regex" : "yes"
+      }, {
+        "kind" : "PATH",
+        "regex" : "/movie"
+      } ],
+      "index" : 4,
+      "service" : "header-and-path"
+    }, {
+      "clauses" : [ {
+        "kind" : "HOST",
+        "regex" : "required.invalid"
+      } ],
+      "index" : 5,
+      "service" : "required"
+    }, {
+      "clauses" : [ ],
+      "index" : 6,
+      "service" : "empty"
+    } ],
+    "topology_assignment" : {
+      "assigned" : true,
+      "cache" : "cache",
+      "service" : "required",
+      "topology" : "local"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "caches": {
+    "edge-cache-csd-1": {
+      "isAvailable": true
+    },
+    "edge-cache-csd-2": {
+      "isAvailable": true
+    },
+    "edge-cache-csd-3": {
+      "isAvailable": true
+    }
+  },
+  "deliveryServices": {
+    "client-steering-diversity-test": {
+      "isAvailable": true
+    },
+    "csd-target-1": {
+      "isAvailable": true
+    },
+    "csd-target-2": {
+      "isAvailable": true
+    },
+    "csd-target-3": {
+      "isAvailable": true
+    },
+    "csd-target-4": {
+      "isAvailable": true
+    },
+    "csd-target-5": {
+      "isAvailable": true
+    },
+    "steering-test-1": {
+      "isAvailable": true
+    },
+    "steering-target-2": {
+      "isAvailable": true
+    },
+    "steering-target-1": {
+      "isAvailable": true
+    },
+    "policy-anonymous": {
+      "isAvailable": true
+    },
+    "ds-geoblock-exclude": {
+      "isAvailable": true
+    },
+    "ds-geoblock-include": {
+      "isAvailable": true
+    },
+    "ds-geoblock-redirect-https": {
+      "isAvailable": true
+    }
+  }
+}
